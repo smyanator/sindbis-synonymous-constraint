@@ -2,7 +2,7 @@
 """
 15_verify_orfs_and_tf.py - verify reference ORF coordinates and locate the TF overlap.
 
-WHY THIS EXISTS
+Why this exists
   Both analysis plans require the ORF coordinates used by script 14 (60-7613 and 7662-11396)
   to be checked against the reference record before the first real run. NCBI is not reachable
   from this machine, so this script checks them against the reference SEQUENCE instead, which
@@ -11,25 +11,25 @@ WHY THIS EXISTS
 
   It also locates the -1 ribosomal frameshift site that produces the TF protein
   (Firth AE, Chung BY, Fleeton MN, Atkins JF. Virol J 2008;5:108. doi:10.1186/1743-422X-5-108),
-  so the TF overlap can be used as a PRE-SPECIFIED POSITIVE CONTROL for synonymous-constraint
+  so the TF overlap can be used as a pre-specified positive control for synonymous-constraint
   detection. Rationale: TF is a known, strongly constrained overlapping frame. If a method
   cannot recover TF in this alignment, a null result on smaller RNA structures carries no
-  information. The converse does NOT hold: TF is ~29 codons and the candidate hairpins are
+  information. The converse does not hold: TF is ~29 codons and the candidate hairpins are
   6-13 codons, so detecting TF does not establish power at hairpin scale.
 
-CONVENTION NOTE
-  The ranges below are CODING ONLY and EXCLUDE the terminal stop codon. A GenBank CDS
+Convention note
+  The ranges below are coding only and exclude the terminal stop codon. A GenBank CDS
   normally INCLUDES it, so the NCBI record for MF459683 will read 60..7616 and 7662..11399.
   State this in the methods or it reads as an off-by-three error.
 
-USAGE
+Usage
   python3 -I 01_scripts/15_verify_orfs_and_tf.py \
     --seq 02_intermediate/kutchko2018_SINV_seq.txt
 """
 import argparse, sys
 
 STOPS = {"TAA", "TAG", "TGA"}
-# Coordinates under test. Change only with a dated LAB_NOTEBOOK.md entry.
+# Coordinates under test. Change only with a dated lab-notebook entry.
 NSP_ORF        = (60, 7613)
 STRUCTURAL_ORF = (7662, 11396)
 OPAL_CODON     = 5763          # readthrough codon in the nsP frame

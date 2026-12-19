@@ -5,10 +5,10 @@ describe the inclusion decisions in Methods. Written 2026-11-04.
 
 ---
 
-## 0. READ FIRST: what this fixes and what it does not
+## 0. Read first: what this fixes and what it does not
 
 Firth (email, 3 Nov 2026): "You could probably add in Whataroa virus and Aura virus." He named
-those two. He did NOT name Babanki, Kyzylagach or XJ-160, which were the guesses in STEP1
+those two. He did not name Babanki, Kyzylagach or XJ-160, which were the guesses in STEP1
 section 6. Aura was not on that list at all. Do not substitute.
 
 ### The gate will still fail. That is the expected outcome.
@@ -18,7 +18,7 @@ add roughly two non-redundant sequences, so you land near 20, not 40. Downloadin
 or Aura records will not change that, because near-identical sequences within a species collapse
 to one at 99 percent identity.
 
-What they DO fix is total alignment divergence, i.e. tree length, which Firth says is the
+What they do fix is total alignment divergence, i.e. tree length, which Firth says is the
 quantity that governs sensitivity: "Sensitivity does depend more on total alignment divergence
 than on number of sequences per se."
 
@@ -33,7 +33,7 @@ dated, and accept that a reviewer may ask about it."
 2. quotes Firth's reasoning, and notes that Kosakovsky Pond independently framed the same limit
    quantitatively: exp(-0.92) is about 0.40, so roughly 40 percent of neutral sites are
    invariant by chance at your current tree length
-3. replaces it with a divergence-based criterion and states the target number BEFORE you see
+3. replaces it with a divergence-based criterion and states the target number before you see
    the result. Total tree length is the natural choice. Pick the number now and write it down.
 4. records that this is a scope change from within-SINV to clade-level, which your own
    validation log flagged as "a real change of scope: write the reason in the notebook"
@@ -52,7 +52,7 @@ https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/virus
 Whataroa first, then Aura. Separate searches, separate files, no merging yet.
 
 Type `Whataroa virus` in "Search by virus", select the match, and read the taxid (48543) off the page.
-Do not take a taxid from any other source, including from me. Write it down. Repeat for
+Do not take a taxid from any other source, including this document. Write it down. Repeat for
 `Aura virus` (44158). Under current ICTV naming these may appear as Alphavirus whataroa and
 Alphavirus aura; the taxid on the page is what matters.
 
@@ -61,7 +61,7 @@ Alphavirus aura; the taxid on the page is what matters.
 - Nucleotide Completeness: complete
 - Sequence length: minimum 10,000 nt
 
-### 1d. Record counts BEFORE downloading, per species
+### 1d. Record counts before downloading, per species
 Three numbers each, into the notebook:
 - total nucleotide sequences for the taxid
 - count after the complete filter
@@ -90,7 +90,7 @@ why you chose it over the alternatives.
 Literal search terms, every filter, the taxid from the page, and the date and time of download.
 
 ### 1h. Hash them
-    cd ~/Desktop/Research/Research_Projects/Sindbis
+    cd /path/to/this/repository
     shasum -a 256 00_raw_data/whataroa_20261104.fasta 00_raw_data/aura_20261104.fasta \
       | tee -a 05_logs/raw_data_sha256.txt
 
@@ -126,9 +126,9 @@ Run in order. Each step feeds the next.
 
 ### 3a. Build the combined input
 Concatenate into a new dated raw file rather than editing anything existing. Raw data is
-immutable (README rule 1).
+immutable: never edit a file already in `00_raw_data/`.
 
-    cd ~/Desktop/Research/Research_Projects/Sindbis
+    cd /path/to/this/repository
     cat 00_raw_data/sindbis_all_20261010.fasta \
         00_raw_data/whataroa_20261104.fasta \
         00_raw_data/aura_20261104.fasta \
@@ -144,8 +144,8 @@ files, so check whether 06 needs the combined metadata or a flag before running 
 
     python3 -I 01_scripts/06_build_scenario.py --help
 
-Read the arguments, then build STRICT and PASSAGE_IN at minimum. Tee every run into 05_logs
-with today's date, per README rule 3.
+Read the arguments, then build STRICT and PASSAGE_IN at minimum. Tee every run into `05_logs/`,
+with today's date in the filename.
 
 ### 3c. Re-run the gate
     python3 -I 01_scripts/01_validate_dataset.py 02_intermediate/scenario_STRICT.fasta \
@@ -160,7 +160,7 @@ makes that defensible. Record the new non-redundant count and the new mean diver
 Compare the new tree length against 0.9248, the old STRICT value from
 `03_results/scenario_comparison.tsv`. This is the headline number for the whole exercise.
 
-### 3e. Re-check amino acid identity. THIS IS THE DECISION POINT.
+### 3e. Re-check amino acid identity. This is the decision point.
 Rebuild the codon alignments first (script 22), then:
 
     python3 -I - <<'EOF'
@@ -181,14 +181,14 @@ Rebuild the codon alignments first (script 22), then:
 
 Your pre-addition baseline: min 81.9, median 97-99, zero pairs below 75.
 
-Decision rule, fix this BEFORE you look at the numbers:
+Decision rule, fix this before you look at the numbers:
 - min pairwise identity stays above 65 percent: both species stay.
 - Aura alone drops pairs below 65 percent: drop Aura, keep Whataroa, and record the number that
   made you drop it. Firth is explicit that below about 65 percent "its usefulness starts to
   decrease as the number of synonymous sites decreases and the alignment quality decreases",
   and that over-divergent sequences "would dilute the signal".
 - both drop you below 65 percent: keep neither, and the paper becomes the methods-and-power
-  version described in ROADMAP.md Part 4, Phase 1 decision fork.
+  version described in the project roadmap (not included here), Part 4, Phase 1 decision fork.
 
 Whichever happens, record it. A dropped species with a recorded reason is good practice. A
 dropped species with no record looks like you fished for the dataset that gave the answer.
@@ -279,5 +279,5 @@ synonymous-site count, which is exactly what Firth warned about. Report the alig
 alongside the identity numbers.
 
 **Tree length barely moves.** Then the dataset is not the problem and the paper is the
-methods-and-power version. Go to ROADMAP.md Part 4, Phase 1 decision fork, and make that call
+methods-and-power version. Go to the project roadmap (not included here), Part 4, Phase 1 decision fork, and make that call
 in writing before running Phase 2.

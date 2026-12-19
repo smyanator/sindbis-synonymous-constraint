@@ -2,7 +2,7 @@
 """
 12_passage_redundancy_probe.py
 
-A FAST diagnostic, not a replacement for the alignment-based metrics.
+A fast diagnostic, not a replacement for the alignment-based metrics.
 
 Question: if the 145 Morley 2015 passage lineages were admitted, how much
 genuinely new sequence diversity would they add?
@@ -17,7 +17,7 @@ near-identical blob, or do they spread out?
 Report k-mer figures as k-mer figures. Do not put them in a table beside
 alignment-derived identities as though they were the same measurement.
 
-USAGE
+Usage
     python3 12_passage_redundancy_probe.py
 """
 import re, csv, itertools, os

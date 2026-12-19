@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
 31_validate_all.py -- single consolidated validation harness for the
-Sindbis_JEI synplot2 / Firth-power analysis.
+synplot2 / Firth-power analysis.
 
 Runs every check that can be made WITHOUT unblinding, and reports PASS /
 FAIL / WARN / SKIP per check with a non-zero exit status if anything FAILs.
 
-BLINDING
-  Column 2 of synplot_plot.txt (observed) is used ONLY for non-negativity and
+Blinding
+  Column 2 of synplot_plot.txt (observed) is used only for non-negativity and
   finiteness. No sum, mean, ratio, extremum or position of observed values is
   computed anywhere in this file, so nothing about where signal sits is
   revealed. Checks that would reveal it are deliberately absent.
 
-USAGE
+Usage
   python3 01_scripts/31_validate_all.py            # all checks
   python3 01_scripts/31_validate_all.py --quick    # skip the synplot2 rerun
 """
@@ -342,7 +342,7 @@ def t7_pairs_file_traces_tree():
 def t8_null_model_sanity():
     name = "T8  null model sane; power verdict robust to the zero-sd denominator"
     # Codons with sd == 0 contribute nothing to the variance but still increment
-    # n, so they bias R DOWNWARD and make the power verdict pessimistic.
+    # n, so they bias R downward and make the power verdict pessimistic.
     # Firth's own estimator includes them, so R_all is the default and excluding
     # them is a deviation. What matters is whether the choice changes the verdict.
     VERDICT_W, VERDICT_OE = 9, 0.7
@@ -547,9 +547,9 @@ def t13_synplot_seqset_matches_alignment():
 def t14_broadening_status():
     name = "T14 broadening: are Firth's recommended outgroups in the ANALYSED data?"
     # Firth (2-3 Nov) said explicitly: add Whataroa and Aura. The Phase 1 gate in
-    # ROADMAP.md is that ML tree length rises MATERIALLY above 1.96 on the
+    # the project roadmap (not included here) is that ML tree length rises materially above 1.96 on the
     # whole-genome alignment AND min aa identity stays above 65 with frac<65% = 0.
-    # Both halves are evaluated on the BROADENED alignment, so if the outgroups
+    # Both halves are evaluated on the broadened alignment, so if the outgroups
     # are absent from what was analysed, neither the gate nor the power verdict
     # has been evaluated on the intended dataset.
     OUTGROUPS = {"Aura": ("NC_003900", "NC_003900"),
@@ -595,7 +595,7 @@ def main():
     args = ap.parse_args()
 
     print("=" * 78)
-    print("Sindbis_JEI consolidated validation harness")
+    print("Consolidated validation harness")
     print("Pre-unblinding safe: no aggregate of the observed column is computed.")
     print("=" * 78)
     print()

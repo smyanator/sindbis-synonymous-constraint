@@ -2,21 +2,21 @@
 """
 30_firth_power_table.py -- Firth's obs/exp power table, and its inversion.
 
-PROVENANCE
+Provenance
   The estimator implemented here is Andrew Firth's, from Fig 7 of Firth (2014),
   "Mapping overlapping functional elements embedded within the protein-coding
-  regions of RNA viruses", Nucleic Acids Research 42(20):12425-12439, as sent by
-  him by email 2-3 Nov 2026 in 01_scripts/28_firth_power_zscore.csh.
-  CITE IT AS HIS. This script adds nothing to the estimator. It only
+  regions of RNA viruses", Nucleic Acids Research 42(20):12425-12439. He sent it
+  by email on 2-3 November 2026, as 01_scripts/28_firth_power_zscore.csh.
+  Cite it as his. This script adds nothing to the estimator. It only
     (a) reproduces his csh output in a portable way,
     (b) reports the scalar R his formula reduces to, and
     (c) inverts the formula to give minimum detectable obs/exp.
-  Permission to cite the correspondence as a personal communication has NOT
-  yet been requested (ROADMAP.md Part 5).
+  Permission to cite the correspondence as a personal communication has not
+  yet been requested.
 
-PRE-UNBLINDING SAFETY
+Pre-unblinding safety
   synplot_plot.txt columns are: codon, observed, expected, sd.
-  This script reads columns 3 and 4 ONLY. Column 2 (observed) is never
+  This script reads columns 3 and 4 only. Column 2 (observed) is never
   referenced -- enforced structurally below by discarding it at parse time
   rather than by convention. The computation therefore uses the null model
   alone, reveals nothing about where signal sits, and can be signed into the
@@ -24,7 +24,7 @@ PRE-UNBLINDING SAFETY
   "Minimum detectable obs/exp is computable in advance from the null model
   alone."
 
-THE ALGEBRA
+The algebra
       z(w, obs/exp) = sqrt(w) * R * (1 - obs/exp)
       R             = (mean expected per codon) / (RMS sd per codon)
                     = [sum(e)/n] / sqrt(sum(s^2)/n)
@@ -32,7 +32,7 @@ THE ALGEBRA
       (obs/exp)_min = 1 - z / (sqrt(w) * R)
   A value >= 1 means no suppression is detectable at that window and z.
 
-USAGE
+Usage
   python3 01_scripts/30_firth_power_table.py [--windows 5,9,15,25,45]
                                              [--targets 2,3]
 Writes one TSV per partition plus a combined verdict to 03_results/power/.
@@ -67,7 +67,7 @@ def load_null_model(path):
             continue
         if len(parts) != 4:
             sys.exit(f"{path}:{lineno}: expected 4 columns, got {len(parts)}")
-        # parts[0] codon, parts[1] OBSERVED -- deliberately not bound.
+        # parts[0] codon, parts[1] observed -- deliberately not bound.
         try:
             expected.append(float(parts[2]))
             sd.append(float(parts[3]))

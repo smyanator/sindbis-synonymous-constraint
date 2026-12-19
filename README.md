@@ -60,6 +60,18 @@ available from the author on request.
 synplot2 is not redistributed here. Its author's terms do not permit redistribution;
 obtain it from https://github.com/AndrewFirth12/synplot2 and build it from source.
 
+Several internal working documents are referred to by the scripts and the step
+instructions but are not part of this repository: the project roadmap, the lab
+notebook, the pre-registration analysis plan, the broadening result note, the
+outreach correspondence, and the `FINAL_RUN/` driver scripts. Where a script
+cites one, it is marked "not included here".
+
+Two consequences are worth stating plainly. `55_window_scan_unblinded.py` reads
+the analysis plan before it will run, so from a clean clone its gate cannot pass
+and no empirical scan can be produced. And `49_phipack_leave_one_out.py` reads
+alignments from `FINAL_RUN/windows_rdp5/`, so it cannot run here either. Both are
+expected: no empirical constraint scan is reported in this work.
+
 Exploratory analyses that the manuscript does not report — FRESCo scans, RNA structure
 support work and record-provenance tables — are deliberately excluded so that everything
 in this repository corresponds to a claim in the paper.

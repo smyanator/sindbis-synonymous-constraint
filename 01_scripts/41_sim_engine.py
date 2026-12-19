@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-41_sim_engine.py -- codon-model alignment simulator for the Sindbis_JEI null/power study.
+41_sim_engine.py -- codon-model alignment simulator for the null/power study.
 
 Replaces the draft 40_simulate_three_versions.py, which must not be used.
 
@@ -11,7 +11,7 @@ Stationary codon frequencies are proportional to the product of the 3 position-s
 nucleotide frequencies (F3X4); the process is reversible.  Q is scaled so the BASE process has
 1 expected substitution per codon per unit time (branch lengths = substitutions per codon).
 Planted constraint rescales ONE rate class of the same normalised matrix (the normalising
-constant is NOT recomputed):
+constant is not recomputed):
       synonymous constraint : synonymous rates x s_syn   (s_syn = true obs/exp of syn changes)
       protein-level constraint : omega x s_non
 Site heterogeneity: discrete gamma (ncat categories, mean 1, shape alpha), optionally with a rate-0 invariant

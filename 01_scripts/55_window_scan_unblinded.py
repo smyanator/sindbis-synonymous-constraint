@@ -2,30 +2,30 @@
 """
 55_window_scan_unblinded.py -- the pre-registered synplot2 window scan (plan decisions A1-A5, recorded 2026-11-29).
 
-WHAT IT DOES, STEP BY STEP
+What it does, step by step
   1. GATE. Refuses to run on real data unless ANALYSIS_PLAN_syn_vs_shape.md has (a) a filled "Signed and dated" line and (b) all four
      "Prediction (YOUR words)" lines filled. This is a text check on the file; it cannot tell whether the words are yours. The commitment is yours.
-  2. READ LEDGER. The observed column (column 2 of synplot_plot.txt) of a given file (by SHA-256) is read ONCE. The ledger records it;
-     a second read of the same file is refused. Everything that can fail is checked BEFORE the read, and a snapshot of the data
+  2. Read ledger. The observed column (column 2 of synplot_plot.txt) of a given file (by SHA-256) is read once. The ledger records it;
+     a second read of the same file is refused. Everything that can fail is checked before the read, and a snapshot of the data
      (plot_snapshot_<label>.tsv) plus the window table are written out, so nothing needs to be read again and a crash cannot lose the read.
   3. STATISTIC (identical to 42_sim_study.py, so it is the same statistic the null thresholds were computed for):
         zc = sum(exp - obs) / sqrt(sum sd^2) over every window of width 15 lying wholly on "covered" codons
      (a codon column is covered if >= 90% of taxa have sequence there). Large positive zc = fewer synonymous changes than expected.
-  4. DECISION RULE (decision A3): a window is a candidate finding only if its zc is at or above the 95th percentile of the highest window z in
+  4. Decision rule (decision A3): a window is a candidate finding only if its zc is at or above the 95th percentile of the highest window z in
      the clean-simulation null for THAT partition (null_thresholds.json). The 99th percentile is flagged as well. Nothing else counts.
-     z >= 3 is NOT a rule here: it fires somewhere in 18% to 52% of clean genomes.
-  5. TF GATE (decision A2, structural sets only): the region from the TTTTTTA slippery site plus 90 nt. The script reports the region's own zc and the
-     zc of every 25-codon window lying wholly inside it. NO PASS RULE has been pre-registered, so none is applied; the numbers are reported only.
+     z >= 3 is not a rule here: it fires somewhere in 18% to 52% of clean genomes.
+  5. TF gate (decision A2, structural sets only): the region from the TTTTTTA slippery site plus 90 nt. The script reports the region's own zc and the
+     zc of every 25-codon window lying wholly inside it. No pass rule has been pre-registered, so none is applied; the numbers are reported only.
   6. SENSITIVITY (decisions A4/A5): run it once per set (full set and the set without MG779534_1). Give each its own --set; the summary lists them together.
      The reduced sets need their OWN null thresholds (the full-set values do not apply).
 
-WHAT IT DOES NOT DO
+What it does not do
   It does not choose, tune or change anything after seeing the result. It does not interpret. It does not read any other column.
 
 USAGE (real data; run from anywhere; use full paths; write to a folder OUTSIDE the Desktop project folder, then copy the finished folder in)
   python 55_window_scan_unblinded.py --plan PLAN --ledger LEDGER_FILE --out NEW_FOLDER \
       --set LABEL ALIGNMENT_FASTA SYNPLOT_PLOT THRESHOLDS_JSON_OR_CSV THRESHOLD_KEY   [--set ...]
-  --test-mode   for SIMULATED plot files only: skips the gate and the ledger, and stamps TEST MODE on every output.
+  --test-mode   for simulated plot files only: skips the gate and the ledger, and stamps TEST MODE on every output.
 """
 import argparse, datetime, hashlib, json, math, os, re, sys
 import numpy as np
@@ -173,7 +173,7 @@ def main():
         aln = read_fasta(alnp); cov = covered_mask(aln); L = len(cov)
         thr = load_thresholds(thrp, key, WIDTH)
         q95, q99 = thr["q95"], thr["q99"]
-        tf = tf_region(aln, key.startswith("structural"))      # everything that can fail is done BEFORE the read below
+        tf = tf_region(aln, key.startswith("structural"))      # everything that can fail is done before the read below
         n_plot = sum(1 for l in open(plotp, "rb") if l.strip())   # row count only; no values are parsed here
         if n_plot != L:
             sys.exit("plot has %d rows but the alignment has %d codons (%s); nothing was read" % (n_plot, L, label))

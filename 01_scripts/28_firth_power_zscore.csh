@@ -1,22 +1,22 @@
 #!/bin/csh
 
 # ===========================================================================
-# PROVENANCE: this script is Andrew Firth's, not Smyan's.
+# This script is Andrew Firth's work, not part of this project's own code.
 #
-# Received by email from Andrew Firth (Cambridge), 2-3 Nov 2026, in reply to a
-# question about synplot2 vs FRESCo power at this project's divergence. Saved
-# into the repo verbatim on 2026-11-09; only this header block was added.
-# Nothing below the header has been edited.
+# Andrew Firth (Cambridge) sent it by email on 2-3 November 2026, answering a
+# question about synplot2 and FRESCo power at this project's divergence. It was
+# saved here verbatim on 9 November 2026. Only this header was added, and
+# nothing below it has been edited.
 #
 # It implements the power calculation behind Fig 7 of Firth (2014),
 # "Mapping overlapping functional elements embedded within the protein-coding
 # regions of RNA viruses", Nucleic Acids Research 42(20):12425-12439.
 #
-# CITE IT AS HIS. Permission to cite the correspondence as a personal
-# communication has NOT yet been requested (see ROADMAP.md Part 5).
+# Cite it as his. Permission to cite the correspondence as a personal
+# communication has not yet been requested.
 #
 # ---------------------------------------------------------------------------
-# WHAT IT COMPUTES
+# What it computes
 #
 #   z(window, obs/exp) = sqrt(window) * sum(expected) / sqrt(sum(sd^2) * n)
 #                        scaled by (1 - obs/exp)
@@ -24,44 +24,44 @@
 # That is the MEAN z-SCORE you should expect for a feature of a given width at
 # a given level of reduced synonymous variability.
 #
-# WHY IT CAN BE RUN BEFORE UNBLINDING, which is the whole point:
+# Why it can be run before unblinding, which is the whole point:
 #
-#   The awk reads ONLY column 3 (expected) and column 4 (std dev).
-#   Column 1 (codon number) and column 2 (OBSERVED) are never referenced.
+#   The awk reads only column 3 (expected) and column 4 (std dev).
+#   Column 1 (codon number) and column 2 (observed) are never referenced.
 #
 #   So this uses the null model alone. It touches no observed values, reveals
 #   nothing about where signal is, and can therefore be computed and written
-#   into a signed analysis plan BEFORE looking at any result. Confirmed by
+#   into a signed analysis plan before looking at any result. Confirmed by
 #   Firth: "Minimum detectable obs/exp is computable in advance from the null
 #   model alone."
 #
 # ---------------------------------------------------------------------------
-# INPUT IT NEEDS:  ./synplot_out.plot
+# Input it needs:  ./synplot_out.plot
 #
 #   Whitespace-separated, one row per codon, no header:
 #     col 1  codon number      (not read)
-#     col 2  observed          (NOT READ -- supply anything, even 0)
+#     col 2  observed          (not read -- supply anything, even 0)
 #     col 3  expected synonymous substitutions at this codon, under the null
 #     col 4  estimated standard deviation of that expectation
 #
 #   Independent of sliding window size, so one file serves every window.
 #
-# THIS PROJECT DOES NOT YET HAVE THAT FILE. Two routes, pick one and record
-# the choice in LAB_NOTEBOOK.md before running:
+# This project does not yet have that file. Two routes, pick one and record
+# the choice in your lab notebook before running:
 #
 #   (a) synplot2. Firth's own tool, so his power calculation and the analysis
 #       are a matched pair. Where to obtain the current version is still an
-#       OPEN QUESTION to him (asked in OUTREACH_REPLIES_20261103.md, no reply
+#       Open question to him (asked in correspondence not included here, no reply
 #       recorded as of 2026-11-09).
 #
 #   (b) Simulate under the fitted null on this project's own ML tree: generate
 #       codon alignments under the null codon model, count synonymous changes
 #       per codon, take the empirical mean and sd. Needs no reply from anyone
-#       and is fully in this project's control, but it is NOT the same
+#       and is fully in this project's control, but it is not the same
 #       estimator Firth's Fig 7 used, so it must be described as an
 #       equivalent-in-spirit reimplementation and not as his calculation.
 #
-#   FRESCo output CANNOT feed this script. The TSVs carry rates, log
+#   FRESCo output cannot feed this script. The TSVs carry rates, log
 #   likelihoods, LRT and p-value. They carry no expected counts and no
 #   standard deviations.
 #
@@ -71,7 +71,7 @@
 # 45 = Firth's blind overlapping-gene default (sensitivity only).
 #
 # ---------------------------------------------------------------------------
-# HOW TO READ THE OUTPUT, and the one number everything depends on
+# How to read the output, and the one number everything depends on
 #
 # Verified 2026-11-09 against a closed form on synthetic input (500 codons,
 # expected=1, sd=1): the raw z returned by the awk below equals sqrt(window)
@@ -82,11 +82,11 @@
 #     where  R  =  (mean expected per codon) / (RMS sd per codon)
 #                  = sum(e)/n  divided by  sqrt(sum(s^2)/n)
 #
-# R IS THE WHOLE BALL GAME. It is a single scalar computed from the null model.
+# Everything depends on R. It is a single scalar computed from the null model.
 # Once R is known, every cell of the power table is one multiplication, and the
 # minimum detectable obs/exp at any window follows by inversion.
 #
-# R REQUIRED to reach a declared z, by window and by obs/exp (pure algebra on
+# R required to reach a declared z, by window and by obs/exp (pure algebra on
 # the formula above, no data involved):
 #
 #   z = 2                                 z = 3
@@ -102,16 +102,16 @@
 #   w=25  declared TF gate (TF is ~29 codons by script 15, 27 per Firth)
 #   w=9   the realistic row for the candidate hairpins, which are 6-13 codons
 #
-# THE DECISION THIS TABLE MAKES, before any result is seen:
+# The decision this table makes, before any result is seen:
 #   If R lands below the w=9 / obs-exp=0.7 cell, then a null at hairpin scale is
-#   uninformative BY CONSTRUCTION, and the honest paper is the quantified power
+#   uninformative by construction, and the honest paper is the quantified power
 #   paper rather than an association paper. That is Firth's warning made
 #   numerical. Declare the target z and read the verdict off this table the
-#   moment R is known, and put both in the signed plan BEFORE unblinding.
+#   moment R is known, and put both in the signed plan before unblinding.
 #
-#   R is NOT yet computed for this project. It is the single missing input.
+#   R is not yet computed for this project. It is the single missing input.
 #
-# RUN IT:   cd 01_scripts && csh 28_firth_power_zscore.csh
+# Run it:   cd 01_scripts && csh 28_firth_power_zscore.csh
 #           (reads ./synplot_out.plot from the current directory)
 #
 # NOTE: csh is macOS-side. It is not present in the device_bash Linux VM, so

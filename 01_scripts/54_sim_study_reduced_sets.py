@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-54_sim_study_reduced_sets.py -- a COPY of 42_sim_study.py whose ONLY change is three added partitions (nsP123_noMG, nsP4_noMG,
+54_sim_study_reduced_sets.py -- a copy of 42_sim_study.py whose only change is three added partitions (nsP123_noMG, nsP4_noMG,
 structural_noMG: the full set minus MG779534_1). Everything else is byte-identical; see the diff recorded in the project.
 Original header of 42_sim_study.py follows.
 
-42_sim_study.py -- null / power simulation study for the Sindbis_JEI recombination screen and synplot2.
+42_sim_study.py -- null / power simulation study for the recombination screen and synplot2.
 
-WHAT IT DOES (all in silico, on the real ML trees)
+What it does (all in silico, on the real ML trees)
   fit       read the IQ-TREE codon fits (MGK+F3X4+G4, topology fixed) and the real alignments -> fit_params.json
   calibrate scale branch lengths by one factor so simulated mean pairwise nucleotide p-distance matches the real one
-  validate  simulate nothing-planted alignments, run synplot2, compare R / divergence / invariant codons with the REAL data
+  validate  simulate nothing-planted alignments, run synplot2, compare R / divergence / invariant codons with the real data
   run       the study: versions  null | syn:<s> (synonymous rate x s in planted windows) | prot:<s> (omega x s)
             each replicate: simulate -> per-sequence FASTA + pairs.txt -> real synplot2 binary -> window z statistics
   phipack   PhiPack (same command as FINAL_RUN: Phi -f aln -t D -p 1000 -o) on saved null alignments
   summarize tables + power figure
 
-BLINDING   The real data's synplot_plot.txt is read ONLY through read_real_R(), which loads columns 3 and 4.
+Blinding   The real data's synplot_plot.txt is read only through read_real_R(), which loads columns 3 and 4.
            Column 2 (observed) of any real file is never loaded.  Window z statistics are computed only on
-           SIMULATED plot files.  The analysis plan (ANALYSIS_PLAN_syn_vs_shape.md) is not signed; no real-data scan is run here.
+           SIMULATED plot files.  The analysis plan (not included here) is not signed; no real-data scan is run here.
 STATISTIC  Firth's recommended window statistic (99_vendor_synplot2/README_synplot2.txt):
               z = sum(obs-exp) / sqrt(sum(sd^2)) over the window.  Constraint = negative z; reported here as zc = -z.
 """

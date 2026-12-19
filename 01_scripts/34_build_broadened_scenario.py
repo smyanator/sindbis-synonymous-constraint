@@ -2,28 +2,28 @@
 """
 34_build_broadened_scenario.py -- build the broadened (clade-level) scenario.
 
-WHY THIS EXISTS RATHER THAN A NEW RULE IN SCRIPT 06
+Why this exists rather than a new rule in script 06
   Script 06's STRICT rule is defined as "Sindbis virus proper only", with
   explicit per-accession exclusion lists for Babanki, Kyzylagach and the rest.
   By construction STRICT cannot contain another species, which is why Whataroa
   and Aura never reached any analysed file despite being downloaded on 4 Nov.
 
-  Rather than loosen 06's vetting, this script takes 06's ALREADY-VETTED STRICT
+  Rather than loosen 06's vetting, this script takes 06's already-vetted STRICT
   output and appends exactly the two species Firth named. The Sindbis side is
   therefore bit-identical to the vetted set, and the only difference is the two
   additions, which is what "broadening" means and what STEP2 asks for.
 
-  This is a SCOPE CHANGE from within-SINV to clade-level. STEP2 section 0 item 4
+  This is a scope change from within-SINV to clade-level. STEP2 section 0 item 4
   requires that to be recorded in the notebook with a reason. Do that.
 
-ACCESSION CHOICE
+Accession choice
   STEP2 1e: "Prefer a RefSeq record if one exists." Both species have one, and
   each downloaded file contains exactly that single RefSeq record:
     Aura      NC_003900.1  (11824 nt)
     Whataroa  NC_016961.1  (11616 nt)
   No selection among alternatives was required, so none was made.
 
-HEADER NORMALISATION
+Header normalisation
   The NCBI Virus downloads carry gi-style headers:
     >gi|21218488|ref|NC_003900.1| Aura virus, complete genome
   Script 29 forbids whitespace in sequence names and synplot2 is fussy about
@@ -32,7 +32,7 @@ HEADER NORMALISATION
     >NC_003900.1 |Aura virus, complete genome
   Only the header is rewritten. Residues are copied verbatim.
 
-USAGE
+Usage
   python3 01_scripts/34_build_broadened_scenario.py \
       --strict 02_intermediate/scenario_STRICT.fasta \
       --add 00_raw_data/aura_20261104.fasta \

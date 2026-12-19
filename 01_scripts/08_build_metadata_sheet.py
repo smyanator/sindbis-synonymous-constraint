@@ -74,7 +74,7 @@ def q(feat, name):
 def struct_comment(ann, label):
     """Read one key out of the ##Assembly-Data## block.
 
-    Biopython does NOT put this in annotations['comment']. It parses the
+    Biopython does not put this in annotations['comment']. It parses the
     ##...START##/##...END## block into annotations['structured_comment'], a dict of
     dicts keyed by block name, e.g.
       {'Assembly-Data': {'Assembly Method': 'Minimap2 ...',

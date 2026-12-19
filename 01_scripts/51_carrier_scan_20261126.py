@@ -14,7 +14,7 @@ ap.add_argument("--window", type=int, default=500); ap.add_argument("--min-inf",
 a = ap.parse_args()
 SHA = {"nsP4": "2d1cf85b71d114ad891c4a167b339d776de1cdb0cd20deee2f583b962c703295", "structural": "37b0c18726df764b681dd18c30037c57050d2548c7a0c174c3c2976a9c7816d1",
        "nsP123": "3ee9d275c89717acdb530100a1239729cf336ca7605890397f3d46236c719722"}
-# Breakpoints are the positions HyPhy GARD REPORTS (zero-based, the 'breakpoints' field and log), the same convention in every row and in sections 1.5 and 1.10 of the draft:
+# Breakpoints are the positions HyPhy GARD reports (zero-based, the 'breakpoints' field and log), the same convention in every row and in sections 1.5 and 1.10 of the draft:
 # real runs: nsP4 1199, structural 3029, nsP123 1418, 1931, 5027; runs without MG779534_1: structural 2967 and 2942 (also without Whataroa); nsP123 (PARTIAL run) 4932 and 2958.
 # CONVENTION: a GARD zero-based breakpoint b means the left segment is 1-based columns 1..b+1 (e.g. nsP4 1199 -> segments 1-1200 and 1201-1848, as in the tract limits of section 1.9),
 # so the scan splits after 1-based column b+1 (python slice boundary b+1) for every row.

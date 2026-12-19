@@ -10,7 +10,7 @@ that the specific check which should catch that defect actually FAILS.
 Nothing here ever writes to the real repo. Every mutation happens inside
 tempfile.mkdtemp() and is deleted afterwards.
 
-USAGE
+Usage
   python3 01_scripts/32_validate_negative_controls.py
 """
 

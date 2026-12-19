@@ -15,7 +15,7 @@ Stages (run in order, each resumable):
   phipack     PhiPack (Phi -f aln -t D -p 1000 -o -v) on every planted alignment + its unmodified-background control
   summarize   collapse phipack_power.tsv into a detection-rate table (03_results/.../planted_power/summary_power.txt)
 
-GARD is NOT run by this script for nsP4: use FINAL_RUN/run_followups_20261125.sh gard_planted_nsP4 afterwards,
+GARD is not run by this script for nsP4: use FINAL_RUN/run_followups_20261125.sh gard_planted_nsP4 afterwards,
 which looks for 03_results/recombination/followups_20261125/planted_power/aln/nsP4_*.fasta (this script's own output).
 
 Usage:

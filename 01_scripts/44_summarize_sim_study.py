@@ -107,7 +107,7 @@ def figures(by, parts, thr, nullR, table, out):
         ax.text(-0.02 if k % 3 else -0.34, 1.1, "abcdef"[k], transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="right")
     h = [Line2D([], [], color=FOC, marker="o", ms=3.5, lw=1.5), Line2D([], [], color=SEC, marker="s", ms=3, lw=1.2), Line2D([], [], color=GREY, ls="--", lw=1.0),
          Line2D([], [], color="k", lw=0.8), Line2D([], [], color=SEC, ls=":", lw=0.9), Line2D([], [], color=TEAL, ls=":", lw=0.9)]
-    fig.legend(h, ["z \u2265 3 in the window", "z \u2265 genome-wide 5% threshold", "Firth formula, if obs/exp = true rate", "z = 3", "genome-wide 5% threshold, 15-codon scan", "genome-wide 5% threshold, 25-codon scan"],
+    fig.legend(h, ["z \u2265 3 in the window", "z \u2265 partition-wide 95th-percentile threshold", "Firth formula, if obs/exp = true rate", "z = 3", "partition-wide 95th percentile, 15-codon scan", "partition-wide 95th percentile, 25-codon scan"],
                loc="upper center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, 1.07), columnspacing=1.2)
     fig.savefig(os.path.join(out, "sim_power_figure.png"), dpi=300, bbox_inches="tight"); fig.savefig(os.path.join(out, "sim_power_figure.pdf"), bbox_inches="tight")
     figs = [fig]
@@ -170,7 +170,7 @@ def main():
     except ImportError:
         print("NOTE: matplotlib is not installed in this Python, so the figures were skipped (tables are written).\n"
               "      To get them:  %s -m pip install matplotlib   then rerun this script." % os.sys.executable)
-    print("NULL genome-wide max z (n=%d replicates per partition):" % thr[parts[0]][15]["n"])
+    print("NULL partition-wide max z (n=%d replicates per partition):" % thr[parts[0]][15]["n"])
     for p in parts:
         print("  %-14s w15: mean %.2f median %.2f q95 %.2f q99 %.2f P(max>=3)=%.2f | w25: q95 %.2f P(max>=3)=%.2f | null R %.4f" % (
             p, thr[p][15]["mean"], thr[p][15]["q50"], thr[p][15]["q95"], thr[p][15]["q99"], thr[p][15]["p_any_ge3"], thr[p][25]["q95"], thr[p][25]["p_any_ge3"], nullR[p]))

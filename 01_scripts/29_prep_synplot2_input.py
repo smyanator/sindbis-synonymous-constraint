@@ -3,18 +3,17 @@
 29_prep_synplot2_input.py  --  turn one codon alignment + its ML tree into a
                                synplot2 input directory.
 
-satisfy yourself you can explain it before this is used for anything that goes
-in the paper. It is mechanical plumbing (file splitting and a tree traversal),
-it computes no statistic and makes no scientific choice, but it is not yours
-until you have read it.
+This is mechanical plumbing: file splitting and a tree traversal. It computes
+no statistic and makes no scientific choice. Read it before relying on it for
+anything that goes in the paper.
 
-WHY THIS EXISTS
+Why this exists
   synplot2 (Firth 2014, NAR 42:12425-39; github.com/AndrewFirth12/synplot2)
   does not take an alignment file. Its README requires:
-    * ONE FASTA file per sequence, all in the working directory, all the same
+    * one FASTA file per sequence, all in the working directory, all the same
       length, gaps as '---' in the zero frame, length a multiple of 3
     * a pairs.txt listing sequence pairs "tracing around a phylogenetic tree",
-      so that every branch is crossed EXACTLY TWICE
+      so that every branch is crossed exactly twice
     * file names in pairs.txt matching the FASTA file names exactly, one pair
       per line, separated by a single SPACE (not a tab), no leading or
       trailing whitespace anywhere, and no trailing blank line
@@ -26,7 +25,7 @@ WHY THIS EXISTS
 
   The remaining piece is pairs.txt, which is what this script builds.
 
-WHAT "TRACING AROUND THE TREE" MEANS, AND WHY IT IS AN EULER TOUR
+What "tracing around the tree" means, and why it is an Euler tour
   An Euler tour of a tree traverses every edge exactly twice, once outward and
   once back. Reading the leaves off in the order that tour meets them gives the
   left-to-right ladder order of the leaves as the tree is drawn. Pairing
@@ -42,9 +41,9 @@ WHAT "TRACING AROUND THE TREE" MEANS, AND WHY IT IS AN EULER TOUR
   by the Newick file's own nesting order, which is deterministic, so the same
   tree always yields the same pairs file.
 
-WHICH TAXON SET TO USE, AND WHY IT IS THE DEREPLICATED ONE
+Which taxon set to use, and why it is the dereplicated one
   Run this on the DEREPLICATED codon alignment and its matching tree, i.e. the
-  FRESCo inputs (nsP123 65, nsP4 49, structural 63 sequences), NOT the full
+  FRESCo inputs (nsP123 65, nsP4 49, structural 63 sequences), not the full
   73-sequence script 22 alignment.
 
   Two reasons. First, Firth's README warns in capitals: "Avoid putting extra
@@ -54,7 +53,7 @@ WHICH TAXON SET TO USE, AND WHY IT IS THE DEREPLICATED ONE
   FRESCo runs keeps synplot2 and FRESCo directly comparable, which is the whole
   point of running Firth's power calculation against this project's scans.
 
-USAGE
+Usage
   python3 -I 01_scripts/29_prep_synplot2_input.py \
       --aln  02_intermediate/fresco_STRICT/nsP123/nsP123.codon.fasta \
       --tree 02_intermediate/fresco_STRICT/nsP123/nsP123.treefile \
@@ -179,9 +178,9 @@ def main():
     # n pairs for n leaves => every branch crossed exactly twice.
     pairs = [(order[i], order[(i + 1) % len(order)]) for i in range(len(order))]
     with open(os.path.join(a.out, "pairs.txt"), "w", newline="\n") as fh:
-        # EVERY line gets a terminating newline, the last one included.
+        # Every line gets a terminating newline, the last one included.
         #
-        # BUG FIXED 2026-11-09: this previously omitted the final newline, on a
+        # Bug fixed 2026-11-09: this previously omitted the final newline, on a
         # misreading of the README's "no white space at the beginning or end of
         # the line, or at the beginning or end of the file". That clause forbids
         # SPACES and TABS, not the line terminator. Firth's own
@@ -195,7 +194,7 @@ def main():
         # is crossed ONCE rather than twice, which breaks the exactly-twice
         # property synplot2 corrects for and biases every expected count.
         #
-        # ALWAYS check that "Processing sequence pair" lines == leaf count.
+        # Always check that "Processing sequence pair" lines == leaf count.
         for x, y in pairs:
             fh.write("%s%s %s%s\n" % (x, a.ext, y, a.ext))
 

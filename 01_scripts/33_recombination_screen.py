@@ -2,7 +2,7 @@
 """
 33_recombination_screen.py -- recombination screen for synplot2 input alignments.
 
-WHY THIS IS A PREREQUISITE, NOT A FOLLOW-UP
+Why this is a prerequisite, not a follow-up
   synplot2's own README (99_vendor_synplot2/README_synplot2.txt) states:
     "synplot2 assumes a single phylogenetic tree works for the whole alignment.
      This assumption breaks down where the alignment contains recombinants.
@@ -13,27 +13,27 @@ WHY THIS IS A PREREQUISITE, NOT A FOLLOW-UP
   unscreened alignment cannot distinguish the finding from the artefact, and the
   screen has to come before the result is interpreted.
 
-WHAT IS IMPLEMENTED, AND WHAT IT IS NOT
+What is implemented, and what it is not
   1. PHI / Phi_w, binary-incompatibility variant.
      Bruen, Philippe & Bryant (2006) Genetics 172:2665-2681 define Phi_w over a
      REFINED incompatibility score. This implements the same statistic using the
      classical BINARY four-gamete incompatibility (Hudson & Kaplan 1985) in place
      of the refined score. It is therefore equivalent in spirit to PhiPack and is
-     NOT PhiPack, and must be described that way. Where a published p-value is
+     not PhiPack, and must be described that way. Where a published p-value is
      needed, run PhiPack itself.
   2. Max chi-squared (Maynard Smith 1992), for breakpoint localisation.
   3. Sliding-window pairwise-identity plateau scan. This is the one that speaks
      directly to the README warning: it looks for long runs of unusually high
      identity that would masquerade as conserved-structure signal.
 
-SITE FILTERING
+Site filtering
   All three tests use only sites that are biallelic, parsimony-informative
   (each of the two states present in >=2 sequences), and free of gaps and
-  ambiguity in EVERY sequence. Restricting to gap-free sites keeps the pairwise
+  ambiguity in every sequence. Restricting to gap-free sites keeps the pairwise
   incompatibility computation exact rather than pairwise-complete. The number of
   sites surviving is reported, and is the main limit on power.
 
-NULL AND DIRECTION
+Null and direction
   Under a single tree, incompatibility between two sites comes only from repeat
   mutation and is independent of how far apart they sit. Under recombination,
   sites inside one block share a history and are compatible, while sites across a
@@ -42,7 +42,7 @@ NULL AND DIRECTION
   site order. p = fraction of permutations with Phi_w <= observed. Small p is
   evidence FOR recombination.
 
-USAGE
+Usage
   python3 01_scripts/33_recombination_screen.py ALN.fasta [ALN.fasta ...] \
       --out 03_results/recombination [--perms 1000] [--window 100] [--seed 1]
 """

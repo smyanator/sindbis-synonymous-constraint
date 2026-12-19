@@ -5,7 +5,7 @@
 WHY
 ---
 Filtering by Host (script 03) removed cell-line-passaged sequences. It did not
-check WHAT ORGANISM each record actually is, or how the sequence was produced.
+check what organism each record actually is, or how the sequence was produced.
 Inspecting 21 blank-host records by hand turned up several problems that a
 host filter cannot see:
 
@@ -22,7 +22,7 @@ NCBI taxid 11034 sweeps in records whose titles say they are something else.
 A within-species analysis that silently includes Babanki virus is not a
 within-species analysis.
 
-WHAT EACH FLAG MEANS
+What each flag means
 --------------------
 UNVERIFIED  GenBank applies this when submitted annotation could not be
             validated. The sequence may be fine; it has not been checked.
@@ -36,11 +36,11 @@ LAB_CLONE   Strain names known to be laboratory-derived infectious clones
             (TR339, AR339, HR, hrsp, Toto). Culture-adapted by construction.
 COMPOSITE   Title indicates more than one strain in one record.
 
-THIS SCRIPT DOES NOT EXCLUDE ANYTHING. It produces a list for you to decide
+This script does not exclude anything. It produces a list for you to decide
 on, record by record, with a reason written down. Exclusion criteria belong in
 your Methods section, and you must be able to defend each one.
 
-USAGE
+Usage
     python3 05_flag_record_quality.py ../00_raw_data/sindbis_all_20261010.fasta
 """
 

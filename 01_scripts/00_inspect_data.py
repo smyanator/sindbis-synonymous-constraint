@@ -2,7 +2,7 @@
 """
 00_inspect_data.py  --  Sindbis project, Step 0: know your data
 
-PURPOSE
+Purpose
 -------
 Before choosing a study design you must know how much INDEPENDENT information
 your sequence set actually contains. Twenty sequences from one outbreak carry
@@ -14,12 +14,12 @@ This script answers three questions:
   2. How redundant are they? (pairwise identity between every pair)
   3. How many distinct sequences remain after collapsing near-identical ones?
 
-WHY NO EXTERNAL LIBRARIES
+Why no external libraries
 -------------------------
 Pure standard-library Python. It runs anywhere, and you can read every line
 and explain it. That matters because you have to defend this.
 
-USAGE
+Usage
 -----
     python3 00_inspect_data.py ../00_raw_data/sindbis_genomes_ORIGINAL.fasta
 """
@@ -68,7 +68,7 @@ def pairwise_identity(seq_a, seq_b):
     sequence has an ambiguity code (anything that is not A, C, G or T) are
     skipped entirely, because a match or mismatch there is not informative.
 
-    CAVEAT YOU MUST UNDERSTAND AND STATE:
+    Caveat you must understand and state:
     this is an UNGAPPED comparison. It is only valid when the two sequences
     are the same length and have no insertions or deletions relative to each
     other. For closely related genomes of identical length that is usually

@@ -2,16 +2,16 @@
 """
 35_nt_level_recombination_check.py -- is the structural MaxChi2 hit an alignment artifact?
 
-WHY THIS EXISTS (2026-11-10)
+Why this exists (2026-11-10)
   The codon alignment of the 73 STRICT structural sequences gave MaxChi2 = 689.1
   (p = 0.0199) at alignment nt ~3286, and 86.7 once OM179803.1 and MG679378.1 were
-  removed. GenBank shows both carry the SAME single 61-nt deletion near structural
+  removed. GenBank shows both carry the same single 61-nt deletion near structural
   codon 1093. It shifts the frame, so a codon-aware aligner cannot place the sequence
   downstream of it. This script tests whether the hit is just that: it aligns the
   structural region at NUCLEOTIDE level (not codon-aware), where a 61-nt gap is
   allowed, and reruns the project's own screen (script 33) with and without the two.
 
-WHAT IT DOES, STEP BY STEP
+What it does, step by step
   1. Reads where each sequence's structural ORF starts from
      02_intermediate/codon_aln_BROAD/gene_extraction_report.tsv (column start_found,
      1-based; the same anchors that built the codon alignments), keeps gene == structural.
@@ -22,7 +22,7 @@ WHAT IT DOES, STEP BY STEP
   4. Runs 01_scripts/33_recombination_screen.py twice: all sequences, and with --drop
      sequences removed. Same permutation settings and seed both times.
 
-WHAT IT DOES NOT DO
+What it does not do
   It does not read any synplot2 output, so nothing here touches the blinded observed column.
   It does not prove the absence of recombination: one alignment, one seed, and script 33 is
   an in-house Phi_w + MaxChi2, not PhiPack or RDP5 (planned separately).
@@ -31,7 +31,7 @@ USAGE (from the project root; needs mafft on PATH)
   python3 -I 01_scripts/35_nt_level_recombination_check.py \
       --drop OM179803.1 --drop MG679378.1 | tee 05_logs/35_nt_level_recombination_20261110.txt
 
-OUTPUTS
+Outputs
   02_intermediate/nt_level_structural/   unaligned region, MAFFT alignment, the alignment minus --drop
   03_results/recombination/nt_level_20261110/screen_all/ and screen_minus_drop/   script 33 outputs
 """

@@ -2,14 +2,14 @@
 """
 06_build_scenario.py  --  build one dataset under one explicit inclusion rule
 
-WHAT SENSITIVITY ANALYSIS IS
+What sensitivity analysis is
 ----------------------------
 At several points you had to make a judgement call with no single right
 answer. Is Kyzylagach virus a Sindbis genotype or a separate species? Should a
 GenBank-UNVERIFIED record be trusted? Each choice is defensible, and each one
 changes your dataset.
 
-A sensitivity analysis runs the SAME analysis under EACH defensible choice and
+A sensitivity analysis runs the same analysis under each defensible choice and
 asks one question:
 
     Does my conclusion depend on which choice I made?
@@ -23,7 +23,7 @@ was no choice to make.
 Reviewers ask "what if you had included X?" You want the answer already in a
 table, not discovered during review.
 
-THE SCENARIOS
+The scenarios
 -------------
 STRICT      Sindbis virus proper only. Excludes Babanki, Kyzylagach,
             "Sindbis-like", UNVERIFIED, MAG, lab clones, composites and
@@ -50,7 +50,7 @@ Each scenario differs from STRICT in ONE respect. That is deliberate: if you
 change several things at once and the answer moves, you cannot tell which
 change caused it. Change one variable at a time.
 
-USAGE
+Usage
     python3 06_build_scenario.py STRICT \\
         ../00_raw_data/sindbis_all_20261010.fasta \\
         ../00_raw_data/sindbis_metadata_20261010.csv \\
@@ -63,8 +63,8 @@ import csv
 import re
 
 # ---------------------------------------------------------------------------
-# EXCLUSION LISTS -- every accession here has a written reason.
-# These were decided after inspecting headers, BEFORE seeing any result.
+# Exclusion lists -- every accession here has a written reason.
+# These were decided after inspecting headers, before seeing any result.
 # ---------------------------------------------------------------------------
 
 OTHER_SPECIES = {
@@ -77,18 +77,18 @@ OTHER_SPECIES = {
 }
 
 # ---------------------------------------------------------------------------
-# DISPUTED TAXONOMY -- not a fact, a judgement call. Gets its own scenario.
+# Disputed taxonomy -- not a fact, a judgement call. Gets its own scenario.
 #
 # MG679374 was originally in OTHER_SPECIES on the grounds that it is
 # Kyzylagach virus. Hand verification against the primary GenBank record on
-# 2026-10-13 showed that is NOT what the record says:
+# 2026-10-13 showed that is not what the record says:
 #
 #     ORGANISM  Sindbis virus          <- NCBI's curated species call
 #     /strain   "Kyzylagach LEIV-65A"  <- the submitter's strain name
 #
 # So NCBI calls this record Sindbis virus. Only the strain field says
 # Kyzylagach. Note the inconsistency with KF981618: that record carries the
-# SAME strain (LEIV-65A) but NCBI curates it as Kyzylagach virus. Two records,
+# Same strain (LEIV-65A) but NCBI curates it as Kyzylagach virus. Two records,
 # one strain, two different species calls in the same database.
 #
 # Excluding it is defensible. Keeping it is also defensible. That is the
@@ -122,8 +122,8 @@ QUALITY_FLAGGED = {
 }
 
 LAB_CONSTRUCTS = {
-    # NOTE ON SOURCING (corrected 2026-10-14): the GenBank record for OR882082
-    # reads only "Sindbis virus strain TR339, complete genome". It does NOT
+    # Note on sourcing (corrected 2026-10-14): the GenBank record for OR882082
+    # reads only "Sindbis virus strain TR339, complete genome". It does not
     # state that the sequence is a clone. The exclusion still stands, but it
     # rests on the published provenance of TR339, not on the record text, and
     # the reason must say so. Claiming the record says something it does not is
@@ -151,7 +151,7 @@ DUPLICATES = {
 }
 
 # ---------------------------------------------------------------------------
-# EXPERIMENTAL EVOLUTION -- added 2026-10-23.
+# Experimental evolution -- added 2026-10-23.
 #
 # All 145 accessions below are from ONE study:
 #
@@ -165,7 +165,7 @@ DUPLICATES = {
 # griseus (CHO) cells and 25 in Mesocricetus auratus. All 145 are
 # near-full-length genomes.
 #
-# WHY THIS MATTERS, AND WHY THE EXISTING FILTER WAS NOT ENOUGH
+# Why this matters, and why the existing filter was not enough
 # ------------------------------------------------------------
 # These 145 were ALREADY being dropped, because their /host annotation matches
 # the LAB_HOSTS filter below. The dataset was never contaminated. Three things
@@ -275,7 +275,7 @@ LAB_HOSTS = {'Cricetulus griseus', 'Mesocricetus auratus',
              'Chlorocebus sabaeus', 'Chlorocebus aethiops'}
 
 # ---------------------------------------------------------------------------
-# HOST-FILTER EXEMPTIONS
+# Host-filter exemptions
 #
 # The host filter is a blunt standing rule: drop anything whose /host is a
 # rodent or primate cell line. That is the right default, but it makes some
@@ -290,7 +290,7 @@ LAB_HOSTS = {'Cricetulus griseus', 'Mesocricetus auratus',
 # quietly invalidates a sensitivity analysis.
 #
 # So a scenario may name a group whose members bypass the host filter. The
-# exemption applies ONLY in that scenario.
+# exemption applies only in that scenario.
 # ---------------------------------------------------------------------------
 
 HOST_FILTER_EXEMPT = {
@@ -388,7 +388,7 @@ def main():
     # Report how much of the host filter's work is already covered by an
     # explicit, cited accession list. Overlap is good: it means the host
     # filter has become a safety net rather than the primary mechanism. A
-    # record caught ONLY by the host string is one no named group accounts
+    # record caught only by the host string is one no named group accounts
     # for, and is worth inspecting by hand.
     host_only = [a for a in dropped_host if a not in EXPERIMENTAL_EVOLUTION]
     print("Excluded by host annotation (cell lines): %d" % len(dropped_host))

@@ -4,7 +4,7 @@
 
 Independent check of the sheet built by 08_build_metadata_sheet.py.
 
-It does NOT use Biopython. It splits the raw GenBank flatfile on "//" and re-extracts
+It does not use Biopython. It splits the raw GenBank flatfile on "//" and re-extracts
 each field with plain text parsing, then compares against the CSV cell by cell. Two
 different parsers agreeing is evidence; one parser agreeing with itself is not.
 

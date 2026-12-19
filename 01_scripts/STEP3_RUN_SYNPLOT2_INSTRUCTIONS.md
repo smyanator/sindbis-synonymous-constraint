@@ -1,6 +1,6 @@
 # STEP 3: obtain and run synplot2, then compute the power table
 
-Written 2026-11-09. Answers the open question in `OUTREACH_REPLIES_20261103.md`
+Written 2026-11-09. Answers the open question in correspondence with Andrew Firth (not included here)
 ("Where should I get the current synplot2 from?") without needing Firth to reply.
 
 ---
@@ -41,7 +41,7 @@ error: unknown architecture
        arm64e.x1-macos, arm64e.x1-maccatalyst ]
 ```
 
-`which -a ld g++ clang++` returns only `/usr/bin/...`, so conda was NOT the cause. The
+`which -a ld g++ clang++` returns only `/usr/bin/...`, so conda was not the cause. The
 SDK's own `.tbd` stubs declare an `arm64e.x1` architecture that this linker's tapi parser
 does not recognise, i.e. the Command Line Tools SDK and the linker are mismatched.
 `xcrun clang++` fails identically. `-Wl,-ld_classic` gets further by skipping the
@@ -74,14 +74,14 @@ cd 99_vendor_synplot2 && g++ -O2 -o synplot2 synplot2.cxx
 ```
 
 **Verified against his shipped example**: both `synplot_data.txt` and `synplot_plot.txt`
-came back byte-for-byte IDENTICAL to `EXAMPLE_Output/`. The binary is trustworthy.
+came back byte-for-byte identical to `EXAMPLE_Output/`. The binary is trustworthy.
 
 ### The original Mac instructions, kept for when the toolchain is fixed
 
 #### (on the Mac, in Terminal)
 
 ```bash
-cd ~/Desktop                      # anywhere OUTSIDE the project folder
+cd /tmp                           # anywhere OUTSIDE the repository
 curl -LO https://github.com/AndrewFirth12/synplot2/raw/master/SynPlot2.zip
 unzip SynPlot2.zip
 cd SynPlot2
@@ -103,7 +103,7 @@ diff synplot_plot.txt ../Output/synplot_plot.txt
 ```
 
 Both diffs silent means your build reproduces his published output exactly. Record that
-in `LAB_NOTEBOOK.md`; it is a reproducibility datapoint worth having.
+in your lab notebook; it is a reproducibility datapoint worth having.
 
 ---
 
@@ -159,7 +159,7 @@ against Firth's example: 7 sequences, 7 rows in his `synplot_data.txt`.
 
 ## 5. Run it
 
-### GOTCHA that cost a silent wrong answer: pairs.txt MUST end in a newline
+### A pitfall that cost a silent wrong answer: pairs.txt must end in a newline
 
 Found and fixed 2026-11-09. Script 29 originally omitted the final newline, reading the
 README's *"no white space at the beginning or end of the line, or at the beginning or end
@@ -218,7 +218,7 @@ That is byte-for-byte the format `28_firth_power_zscore.csh` wants as
 
 ---
 
-## 6. Compute the power table, BEFORE looking at any result
+## 6. Compute the power table, before looking at any result
 
 ```bash
 cd 02_intermediate/synplot2_STRICT/nsP123
@@ -269,6 +269,6 @@ which way it is likely to point, because that is what the pre-registration is fo
 
 1. compile synplot2, verify against his EXAMPLE, note it in the notebook
 2. run synplot2 on all three partitions, check the convergence flag is 0 everywhere
-3. declare target z in `ANALYSIS_PLAN_syn_vs_shape.md`, then sign and date it
+3. declare target z in the analysis plan (not included here), then sign and date it
 4. compute R and the power table for each partition
 5. only then unblind: TF gate at window 25, primary at window 15

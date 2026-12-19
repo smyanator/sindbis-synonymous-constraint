@@ -3,14 +3,14 @@
 07_scenario_metrics.py  --  measure one scenario, identically to every other
 
 Runs align -> distance -> NJ tree on one scenario FASTA and reports the
-metrics that decide feasibility. Every scenario is measured with the SAME
-code and the SAME parameters, so differences between scenarios come from the
-DATA, not from the method. That is the whole point of a sensitivity analysis:
+metrics that decide feasibility. Every scenario is measured with the same
+code and the same parameters, so differences between scenarios come from the
+data, not from the method. That is the whole point of a sensitivity analysis:
 hold the method fixed, vary the judgement call, see what moves.
 
 Appends one row to a shared TSV so the scenarios can be compared side by side.
 
-USAGE
+Usage
     python3 07_scenario_metrics.py ../02_intermediate/scenario_STRICT.fasta \\
                                    ../03_results/scenario_comparison.tsv
 """

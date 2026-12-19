@@ -3,15 +3,15 @@
 37_add_annotated_gene_to_codon_alignment.py -- add ONE sequence to an existing codon alignment,
 using that sequence's own annotated CDS coordinates, and keep everything in frame.
 
-WHY THIS EXISTS (2026-11-10)
+Why this exists (2026-11-10)
   Decision D10: add Whataroa virus (NC_016961.1) to the STRUCTURAL partition; leave Aura out.
   Script 22 finds a gene with a 30-nt probe taken from the SINV reference. For Whataroa that
   probe landed at the wrong place (anchor 19/30, 15.3% amino-acid identity), which is why the
-  outgroups were dropped from structural (BROADENING_RESULT.md section 3). The fix is to use
-  the outgroup's OWN GenBank annotation: NC_016961.1 structural polyprotein, CDS 7526..11266
+  outgroups were dropped from structural. The fix is to use
+  the outgroup's own GenBank annotation: NC_016961.1 structural polyprotein, CDS 7526..11266
   (1-based, inclusive), 1246 aa plus stop.
 
-WHAT IT DOES, STEP BY STEP
+What it does, step by step
   1. Cuts the CDS out of the genome by the coordinates you pass, then CHECKS it: starts with ATG,
      length divisible by 3, ends in a stop codon, no internal stop, and (with --expect-aa) the
      expected protein length. It exits if any check fails.
@@ -28,7 +28,7 @@ WHAT IT DOES, STEP BY STEP
   7. Writes the codon alignment, and a column map (new codon column -> original codon column or
      'inserted') so any position, such as the TF frameshift codons, can be traced.
 
-WHAT IT DOES NOT DO
+What it does not do
   It does not run any analysis. It does not read synplot2 output.
 
 USAGE (from the project root; needs mafft on PATH)

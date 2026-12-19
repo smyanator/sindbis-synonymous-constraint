@@ -1,7 +1,7 @@
 #!/bin/bash
 # 36_rebuild_partition_synplot2.sh -- one partition, from codon alignment to synplot2 power (R), BLINDED.
 #
-# WHY THIS EXISTS (2026-11-10)
+# Why this exists (2026-11-10)
 #   Decisions D1 and D9 need three rebuilds that the earlier runs do not cover:
 #     STRICT61  structural without OM179803.1 and MG679378.1 (shared 61-nt frameshift)
 #     BROAD     nsP123 and nsP4 with Aura NC_003900.1 and Whataroa NC_016961.1 added
@@ -15,7 +15,7 @@
 #         bash 01_scripts/36_rebuild_partition_synplot2.sh BROAD nsP123 \
 #             02_intermediate/codon_aln_BROAD/nsP123.codon.aln.fasta
 #
-# THE CHAIN, STEP BY STEP
+# The chain, step by step
 #   0. (optional) remove the listed accessions from the alignment and save the result.
 #   1. 21_prep_fresco_input.py --codon-aln : collapses exact duplicates, sanitizes names, writes
 #      FRESCo batch files for windows 15 and 25 (the declared windows).
@@ -25,13 +25,13 @@
 #      when every partition is rerun with this same script.
 #   3. 29_prep_synplot2_input.py : builds pairs.txt (a closed tour through the tree) for synplot2.
 #   4. synplot2 (Firth). Needs a native binary; see SYNPLOT2 below.
-#   5. R = mean(expected) / RMS(sd), from synplot_plot.txt columns 3 and 4 ONLY.
+#   5. R = mean(expected) / RMS(sd), from synplot_plot.txt columns 3 and 4 only.
 #
-# BLINDING
-#   synplot_plot.txt column 2 is the OBSERVED value. Nothing here reads it. Step 5 indexes
+# Blinding
+#   synplot_plot.txt column 2 is the observed value. Nothing here reads it. Step 5 indexes
 #   columns 3 and 4 only. Do not open synplot_plot.txt until the analysis plan is signed.
 #
-# SYNPLOT2 BINARY
+# synplot2 binary
 #   99_vendor_synplot2/synplot2 is a Linux aarch64 ELF and cannot run on macOS. Build a native copy from
 #   Firth's source (never commit it; the folder is gitignored):
 #     g++ -O2 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk \

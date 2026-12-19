@@ -2,26 +2,26 @@
 """
 01_validate_dataset.py  --  Sindbis project, Step 1: can this dataset work?
 
-PURPOSE
+Purpose
 -------
 Step 0 showed the original 20 genomes were too redundant. This script applies
 PRE-SPECIFIED pass/fail thresholds to a newly downloaded dataset, so the
 decision is made by a rule written in advance, not by looking at the numbers
 and deciding afterwards what counts as good enough.
 
-THE THRESHOLDS ARE AT THE TOP OF THE FILE. Read them before you run it.
+The thresholds are at the top of the file. Read them before you run it.
 If you ever change them after seeing results, you must record that in the
 lab notebook with your reason. Silently loosening a threshold to make your
 data pass is the single most common form of self-deception in science.
 
-WHAT IT MEASURES
+What it measures
 ----------------
 1. Sequence count and length distribution
 2. Non-redundant count at several identity thresholds (greedy clustering)
 3. Mean pairwise divergence among the non-redundant set
 4. Geographic and temporal spread, inferred from FASTA headers
 
-USAGE
+Usage
 -----
     python3 01_validate_dataset.py ../00_raw_data/sindbis_all_YYYYMMDD.fasta
 """
@@ -33,7 +33,7 @@ import itertools
 from collections import Counter
 
 # ============================================================================
-# PRE-SPECIFIED DECISION THRESHOLDS  -- set 2026-10-10, before any download
+# Pre-specified decision thresholds  -- set 2026-10-10, before any download
 # ============================================================================
 # Rationale for each is given so you can defend it.
 
@@ -90,9 +90,9 @@ def read_fasta(path):
 
 
 def aligned_identity(seq_a, seq_b, aligner):
-    """Percent identity from a PROPER GLOBAL ALIGNMENT that allows gaps.
+    """Percent identity from a proper global alignment that allows gaps.
 
-    WHY THIS REPLACED AN EARLIER, BROKEN VERSION (2026-10-10)
+    Why this replaced an earlier, broken version (2026-10-10)
     ---------------------------------------------------------
     The first version of this script compared position i of sequence A with
     position i of sequence B directly, with no alignment. That is only valid
@@ -113,14 +113,14 @@ def aligned_identity(seq_a, seq_b, aligner):
     them first. Sanity-check every number against what is biologically
     possible before you trust it.
 
-    HOW THIS WORKS
+    How this works
     --------------
     Biopython's PairwiseAligner performs global (Needleman-Wunsch) alignment,
     inserting gaps where one sequence has an insertion or deletion relative to
     the other. End gaps are scored at zero so that a sequence missing its 5'
     or 3' terminus is not penalised for incomplete sequencing.
 
-    Identity is then counted only at columns where BOTH sequences have an
+    Identity is then counted only at columns where both sequences have an
     unambiguous base. Gap columns and ambiguity codes are excluded, because a
     gap is neither a match nor a mismatch.
 
@@ -323,7 +323,7 @@ def main():
         ("Distinct countries", len(countries), MIN_DISTINCT_COUNTRIES,
          len(countries) >= MIN_DISTINCT_COUNTRIES, "%d"),
     ]
-    # SANITY CHECK: catch impossible values before trusting any verdict.
+    # Sanity check: catch impossible values before trusting any verdict.
     # Two isolates of the same virus species cannot be 50% divergent.
     if mean_divergence > 40.0:
         print("  !! SANITY CHECK FAILED !!")

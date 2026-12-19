@@ -2,7 +2,7 @@
 """
 13_provenance_audit.py -- apply the Mantis findings to the pipeline, read-only.
 
-WHAT IT DOES
+What it does
   Joins every scenario FASTA to the Mantis metadata table
   (03_results/mantis_records_*.csv) and reports, per scenario:
     - size, near-full-genome count (>11 kb), partial count
@@ -15,7 +15,7 @@ WHAT IT DOES
   scenario FASTAs or any other script. The paper cap is a SENSITIVITY
   CHECK only; it does not change what any scenario contains.
 
-USAGE
+Usage
   python3 01_scripts/13_provenance_audit.py 03_results/mantis_records_20261024.csv 3
 """
 import csv, re, sys, os

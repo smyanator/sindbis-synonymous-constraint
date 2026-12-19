@@ -2,7 +2,7 @@
 """
 02_screen_redundancy.py  --  fast redundancy screen by k-mer sketching
 
-WHY THIS SCRIPT EXISTS
+Why this script exists
 ----------------------
 `01_validate_dataset.py` compares sequences by full global alignment. That is
 the accurate method, and on 20 sequences it ran in seconds. On 232 sequences
@@ -17,7 +17,7 @@ job is O(n^2 * L^2). Multiplying sequence count by 11.6 multiplied the work by
 141. That is what quadratic scaling does to you, and recognising it before you
 hit "run" is a core skill.
 
-THE STANDARD SOLUTION: K-MER SKETCHING
+The standard solution: k-mer sketching
 --------------------------------------
 Instead of aligning, represent each genome as the SET of short substrings
 (k-mers) it contains, then measure how much two sets overlap. This is the idea
@@ -34,9 +34,9 @@ wreck it the way they wrecked the naive position-by-position comparison.
 Cost: building each set is O(L). Comparing two sets is roughly O(set size).
 The whole job becomes tractable in seconds rather than days.
 
-WHAT YOU GIVE UP, AND WHY THAT IS FINE HERE
+What you give up, and why that is fine here
 -------------------------------------------
-Jaccard similarity is NOT percent identity. It is a monotonic proxy: higher
+Jaccard similarity is not percent identity. It is a monotonic proxy: higher
 Jaccard means more similar, but you cannot report "J = 0.80" as "80% identity"
 in a paper. It is correct for SCREENING (which sequences are near-duplicates)
 and wrong for REPORTING divergence.
@@ -50,7 +50,7 @@ genome holds only ~11,700 of them, so chance sharing between unrelated
 sequences is negligible. Too small a k and everything looks similar; too large
 and sequencing error dominates. 16 is a reasonable middle for viral genomes.
 
-USAGE
+Usage
 -----
     python3 02_screen_redundancy.py ../00_raw_data/sindbis_all_20261010.fasta
     python3 02_screen_redundancy.py <fasta> --metadata ../00_raw_data/sindbis_metadata_20261010.csv
@@ -240,7 +240,7 @@ def main():
     years = []
     if meta_path:
         meta_all = load_metadata(meta_path)
-        # BUG FIX 2026-10-10: previously this iterated the ENTIRE metadata CSV,
+        # Bug fix 2026-10-10: previously this iterated the entire metadata CSV,
         # so running the script on a FILTERED fasta still reported spread
         # statistics for every record in the CSV. Restrict to the accessions
         # actually present in the fasta being screened.

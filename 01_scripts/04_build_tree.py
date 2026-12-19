@@ -2,9 +2,9 @@
 """
 04_build_tree.py  --  align the field isolates and build a tree
 
-WHY WE ARE BUILDING A TREE AT ALL
+Why we are building a tree at all
 ---------------------------------
-Not to look at the tree. To measure ONE number: TOTAL TREE LENGTH, the sum of
+Not to look at the tree. To measure one number: total tree length, the sum of
 all branch lengths, in substitutions per site.
 
 That number is what determines whether FRESCo can work. FRESCo asks, for each
@@ -17,7 +17,7 @@ Counting sequences is the wrong instinct. 87 near-identical sequences carry
 less information than 10 divergent ones. Tree length measures the thing that
 matters; sequence count only correlates with it.
 
-WHAT THIS SCRIPT DOES
+What this script does
 ---------------------
   1. Multiple sequence alignment with FAMSA (via pyfamsa).
   2. Distance matrix from the alignment.
@@ -25,9 +25,9 @@ WHAT THIS SCRIPT DOES
   4. Reports total tree length, mean root-to-tip distance, and the longest and
      shortest branches.
 
-THREE LIMITATIONS YOU MUST BE ABLE TO STATE
+Three limitations you must be able to state
 -------------------------------------------
-  1. This is NEIGHBOUR-JOINING on a distance matrix, not MAXIMUM LIKELIHOOD.
+  1. This is neighbour-joining on a distance matrix, not maximum likelihood.
      NJ is fast and gives usable branch lengths, but it does not model
      substitution processes properly and it is not what FRESCo expects as
      input. For the final analysis you need an ML tree from IQ-TREE with a
@@ -39,7 +39,7 @@ THREE LIMITATIONS YOU MUST BE ABLE TO STATE
      the same site and you only ever see one, so observed distance
      underestimates true distance. Real phylogenetics applies a substitution
      model correction (Jukes-Cantor, K2P, GTR) for exactly this reason. So the
-     tree length reported here is a LOWER BOUND on the truth.
+     tree length reported here is a lower bound on the truth.
 
   3. FAMSA is a fast progressive aligner. It is good, but a whole-genome viral
      alignment should be inspected by eye before anything is concluded from
@@ -49,7 +49,7 @@ Because of 2, if this script says you have enough signal, you have enough. If
 it says you are marginal, the ML answer may be better. It cannot tell you that
 you have LESS signal than you really do.
 
-USAGE
+Usage
 -----
     python3 04_build_tree.py ../02_intermediate/sindbis_field_isolates.fasta \\
                              ../02_intermediate/
@@ -167,7 +167,7 @@ def main():
     print("Tree written: %s" % tree_path)
     print()
 
-    # ---- 4. THE NUMBER WE CAME FOR --------------------------------------
+    # ---- 4. The number we came for --------------------------------------
     print("=" * 74)
     print("4. TREE LENGTH  --  the quantity that decides FRESCo's feasibility")
     print("=" * 74)

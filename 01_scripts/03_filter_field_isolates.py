@@ -2,10 +2,10 @@
 """
 03_filter_field_isolates.py  --  remove lab-passaged sequences, then re-screen
 
-THE PROBLEM THIS SOLVES
+The problem this solves
 -----------------------
 The 232-sequence download contains 145 records (62%) whose annotated Host is a
-rodent CELL LINE:
+rodent cell line:
 
     Cricetulus griseus    120   (Chinese hamster, i.e. CHO cells)
     Mesocricetus auratus   25   (Syrian hamster, e.g. BHK-21)
@@ -13,7 +13,7 @@ rodent CELL LINE:
 144 of those 145 are dated 2015, i.e. one bulk deposition from a single
 cell-culture experiment.
 
-WHY THEY MUST GO
+Why they must go
 ----------------
 Virus grown in cell culture adapts to the cell line. Those mutations are real
 mutations, but they are driven by selection in a plastic dish, not by selection
@@ -24,7 +24,7 @@ else. That is a confound which invalidates the conclusion, not a minor caveat.
 This is also why the Methods section must state inclusion and exclusion
 criteria explicitly. "I downloaded all complete genomes" is not a method.
 
-WHAT COUNTS AS LAB-PASSAGED
+What counts as lab-passaged
 ---------------------------
 Decided here, in advance, by Host annotation:
   - Any rodent cell-line host (see LAB_HOSTS below)        -> EXCLUDE
@@ -35,7 +35,7 @@ Blank hosts are kept because a missing annotation is not evidence of lab
 passage, but they are flagged and listed so you can check them by hand against
 their GenBank records. Do that before the final dataset is fixed.
 
-LIMITATION TO STATE OUT LOUD
+Limitation to state out loud
 ----------------------------
 Host annotation is the submitter's word. A field isolate that was passaged
 twice in Vero cells before sequencing may still be annotated with its original
@@ -43,7 +43,7 @@ mosquito host. This filter removes the obvious cases, not all of them. The
 honest claim is "sequences annotated with rodent cell-line hosts were
 excluded", not "all culture-adapted sequences were excluded".
 
-USAGE
+Usage
 -----
     python3 03_filter_field_isolates.py \\
         ../00_raw_data/sindbis_all_20261010.fasta \\

@@ -49,7 +49,7 @@ In "Search by virus", type: `Sindbis virus` and select taxid **11034**.
 - **Nucleotide Completeness:** complete
 - **Sequence length:** set a minimum around 10,000 nt
 
-### 4. Record the counts BEFORE downloading
+### 4. Record the counts before downloading
 Write these three numbers into the lab notebook:
 - Total nucleotide sequences for taxid 11034
 - Sequences after the "complete" filter
@@ -67,7 +67,7 @@ These numbers go in your Methods section. You cannot reconstruct them later.
 
 ### 6. If the complete-genome count is small
 Also run the same search for these related viruses and save them separately
-(do NOT merge yet; that is a decision for later with a reason written down):
+(do not merge yet; that is a decision for later with a reason written down):
 Whataroa virus, Babanki virus, Kyzylagach virus, Ockelbo virus.
 
 ### 7. Record the exact query
@@ -83,7 +83,7 @@ python3 01_validate_dataset.py ../00_raw_data/sindbis_all_20261010.fasta | tee .
 ```
 
 It will tell you, with a hard pass/fail, whether the new set can support the
-analysis. Decision thresholds are written into the script BEFORE you see the
+analysis. Decision thresholds are written into the script before you see the
 data, which is the point.
 
 ## Also in Step 1: read the prior art
@@ -99,6 +99,6 @@ Questions to answer while reading:
 1. What exactly is SHAPE-MaP and what does a reactivity value mean?
 2. Which regions of SINV did they find structured?
 3. What was the new nsP1 element, and how does it relate to the 51-nt CSE?
-4. They say structures are NOT conserved between SINV and VEEV. What does that
+4. They say structures are not conserved between SINV and VEEV. What does that
    do to my assumption that constraint and structure coincide?
 5. Is their SHAPE data available as a supplementary file or in a repository?

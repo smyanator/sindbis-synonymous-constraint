@@ -2,7 +2,7 @@
 """49_phipack_leave_one_out.py -- which sequences drive the PhiPack signals?  (written 2026-11-25)
 For each final partition: PhiPack (Phi -f aln -t D -p N -o -v) on
   (a) the full alignment, without MG779534_1 (H7), without the outgroups (Aura NC_003900_1, Whataroa NC_016961_1), without both  [1000 permutations]
-  (b) every single sequence dropped in turn  [--loo-perms permutations, default 100; use the OBSERVED statistics, not the p-values, to rank].
+  (b) every single sequence dropped in turn  [--loo-perms permutations, default 100; use the observed statistics, not the p-values, to rank].
 Alignments: FINAL_RUN/windows_rdp5/<part>_final.fasta (the unmasked finals used by every earlier PhiPack/GARD run).
 Output: <out>/phipack_followup.tsv (one row per run) and <out>/phipack_followup_summary.txt.  Resumable: finished rows are skipped.
 Usage: python 49_phipack_leave_one_out.py --project P --out OUT --work WORK --phi /path/to/Phi [--workers 6]"""
