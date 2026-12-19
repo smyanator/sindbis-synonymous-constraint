@@ -1,0 +1,67 @@
+### BROAD nsP4  2026-11-10 21:02:04
+alignment: 75 sequences x 1848 columns
+--codon-aln mode: treating the whole alignment as one gene, 616 codons
+collapsed 24 exact duplicate sequence(s):
+    dropped GU361118.2     (identical to GU361116.2)
+    dropped JX570540.1     (identical to MG779535.1)
+    dropped MG679378.1     (identical to PZ055497.1)
+    dropped MG679380.1     (identical to MG679376.1)
+    dropped MG679381.1     (identical to MG679379.1)
+    dropped OL943984.1     (identical to OL943983.1)
+    dropped OL943985.1     (identical to OL943983.1)
+    dropped OM179803.1     (identical to PZ055497.1)
+    dropped ON003415.1     (identical to ON003414.1)
+    dropped PP879145.1     (identical to PP889332.1)
+    dropped PP879146.1     (identical to PP889332.1)
+    dropped PP879147.1     (identical to PP889332.1)
+    dropped PP879150.1     (identical to PP889332.1)
+    dropped PP879151.1     (identical to PP889332.1)
+    dropped PP879152.1     (identical to PP889332.1)
+    dropped PP879153.1     (identical to PP889332.1)
+    dropped PP879155.1     (identical to PP889332.1)
+    dropped PP879156.1     (identical to PP889332.1)
+    dropped PP879158.1     (identical to PP889332.1)
+    dropped PP879159.1     (identical to PP889332.1)
+    dropped PP879160.1     (identical to PP889332.1)
+    dropped PZ055498.1     (identical to PZ055497.1)
+    dropped PZ055499.1     (identical to PZ055497.1)
+    dropped PZ246733.1     (identical to PZ055497.1)
+sequences after dereplication: 51
+
+nsP4              616 codons, all 1848 columns kept
+    sequences with an internal in-frame stop: 0
+
+sanitized 51 of 51 names for FRESCo (letters, digits, underscore only)
+
+no --tree given: build the tree AFTER this step, on the sanitized FASTA written
+below, so the names match by construction and nothing needs pruning.
+wrote 02_intermediate/fresco_BROAD/nsP4/nsP4.codon.fasta  (51 seqs x 616 codons)
+wrote 02_intermediate/fresco_BROAD/nsP4/runFRESCO_nsP4_w15.bf
+wrote 02_intermediate/fresco_BROAD/nsP4/runFRESCO_nsP4_w25.bf
+
+NEXT: prove the install on the authors' HBV sample first:
+        cd 01_scripts/md/FRESCO_code && hyphy runFRESCO.bf | head
+      Then run yours:
+        hyphy 02_intermediate/fresco_BROAD/nsP4/runFRESCO_<gene>_w<N>.bf > fresco_<gene>_w<N>.tsv
+      p-values in column 11 are UNCORRECTED. Apply multiple-testing correction.
+### iqtree  21:02:04
+### script 29  21:10:05
+sequences      : 51
+alignment len  : [1848]
+codons w/ 1-2 gaps: 0  -> OK
+tree leaves     : 51
+
+wrote 51 sequence files + pairs.txt -> 02_intermediate/synplot2_BROAD/nsP4
+pairs           : 51 (equals leaf count, so each branch is crossed twice)
+
+Next, on the Mac with synplot2 compiled and on PATH:
+    cd 02_intermediate/synplot2_BROAD/nsP4 && synplot2 pairs.txt
+### synplot2  21:10:06
+pairs processed: 51 | taxa in tour: 51 | plot rows: 616
+RESULT BROAD nsP4: sequences=51 codons=616 ML_tree_length=4.5964 model=GTR+F+I+G4 R=1.9641
+  w=15: z at obs/exp 0.7 = 2.28 | min detectable obs/exp z=2 0.737, z=3 0.606
+  w=25: z at obs/exp 0.7 = 2.95 | min detectable obs/exp z=2 0.796, z=3 0.695
+  sha256 synplot_data.txt: ce65896d248f7a24a0d7ddb1660115d220fa6103566b4104820f26bc50e0a137
+  sha256 synplot_plot.txt: f71befbdeb87e8eec57921cf9f178e496cfd27a3614d1a30d7e90dbe808cd62a
+  sha256 pairs.txt: f1ac333f0b210e0deafbe8057cf334a7be2e83ca1b6a5a57cd5d4ae15f43eeaa
+### done  21:10:06

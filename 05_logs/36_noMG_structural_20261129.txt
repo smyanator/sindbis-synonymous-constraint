@@ -1,0 +1,54 @@
+### STRICT61WHATAROA_noMG structural  2026-11-28 20:56:21
+removed ['MG779534.1']: 72 -> 71 sequences, wrote 02_intermediate/codon_aln_STRICT61WHATAROA_noMG/structural.codon.aln.fasta
+alignment: 71 sequences x 3747 columns
+--codon-aln mode: treating the whole alignment as one gene, 1249 codons
+collapsed 10 exact duplicate sequence(s):
+    dropped OL943985.1     (identical to OL943983.1)
+    dropped PP879151.1     (identical to PP879145.1)
+    dropped PP879152.1     (identical to PP879145.1)
+    dropped PP879153.1     (identical to PP879145.1)
+    dropped PP879154.1     (identical to PP879145.1)
+    dropped PP879155.1     (identical to PP879145.1)
+    dropped PP879156.1     (identical to PP879145.1)
+    dropped PP879157.1     (identical to PP879145.1)
+    dropped PZ055498.1     (identical to PZ055497.1)
+    dropped PZ246733.1     (identical to PZ055497.1)
+sequences after dereplication: 61
+
+structural       1249 codons, all 3747 columns kept
+    sequences with an internal in-frame stop: 0
+
+sanitized 61 of 61 names for FRESCo (letters, digits, underscore only)
+
+no --tree given: build the tree AFTER this step, on the sanitized FASTA written
+below, so the names match by construction and nothing needs pruning.
+wrote 02_intermediate/fresco_STRICT61WHATAROA_noMG/structural/structural.codon.fasta  (61 seqs x 1249 codons)
+wrote 02_intermediate/fresco_STRICT61WHATAROA_noMG/structural/runFRESCO_structural_w15.bf
+wrote 02_intermediate/fresco_STRICT61WHATAROA_noMG/structural/runFRESCO_structural_w25.bf
+
+NEXT: prove the install on the authors' HBV sample first:
+        cd 01_scripts/md/FRESCO_code && hyphy runFRESCO.bf | head
+      Then run yours:
+        hyphy 02_intermediate/fresco_STRICT61WHATAROA_noMG/structural/runFRESCO_<gene>_w<N>.bf > fresco_<gene>_w<N>.tsv
+      p-values in column 11 are UNCORRECTED. Apply multiple-testing correction.
+### iqtree  20:56:23
+### script 29  20:57:56
+sequences      : 61
+alignment len  : [3747]
+codons w/ 1-2 gaps: 0  -> OK
+tree leaves     : 61
+
+wrote 61 sequence files + pairs.txt -> 02_intermediate/synplot2_STRICT61WHATAROA_noMG/structural
+pairs           : 61 (equals leaf count, so each branch is crossed twice)
+
+Next, on the Mac with synplot2 compiled and on PATH:
+    cd 02_intermediate/synplot2_STRICT61WHATAROA_noMG/structural && synplot2 pairs.txt
+### synplot2  20:57:56
+pairs processed: 61 | taxa in tour: 61 | plot rows: 1249
+RESULT STRICT61WHATAROA_noMG structural: sequences=61 codons=1249 ML_tree_length=2.8960 model=GTR+F+I+G4 R=1.6709
+  w=15: z at obs/exp 0.7 = 1.94 | min detectable obs/exp z=2 0.691, z=3 0.536
+  w=25: z at obs/exp 0.7 = 2.51 | min detectable obs/exp z=2 0.761, z=3 0.641
+  sha256 synplot_data.txt: 4f38562ced28ff4460f4a1da09f16da3448b7a66158bf96c67c9654890e5936e
+  sha256 synplot_plot.txt: bbea1d69c6ab82d2ae2c8afa249ed1002e675f2723fb84148613a602f103f259
+  sha256 pairs.txt: 5f471df22b49e7c494bb910d8e44055f70fb1b8ea5dc3c4de2f2a6dcb163d180
+### done  20:57:56

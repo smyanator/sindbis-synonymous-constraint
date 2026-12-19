@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Sindbis synonymous-constraint calibration"
+abstract: >-
+  Code, summary results and figures for a simulation-calibrated study of the
+  detection limits of sliding-window synonymous-constraint scans in the
+  Sindbis virus genome.
+type: software
+authors:
+  - family-names: Reddy
+    given-names: Smyan
+    orcid: "https://orcid.org/0009-0001-6068-7540"
+repository-code: "https://github.com/smyanator/sindbis-main"
+license: MIT

@@ -1,0 +1,60 @@
+--- a/01_scripts/41_sim_engine.py	2026-12-15 23:35:51.040355683 +0000
++++ b/01_scripts/41_sim_engine.py	2026-12-15 23:35:51.042689742 +0000
+@@ -15,6 +15,15 @@
+ constant is NOT recomputed):
+       synonymous constraint : synonymous rates x s_syn   (s_syn = true obs/exp of syn changes)
+       protein-level constraint : omega x s_non
++DINUCLEOTIDE SELECTION (added 2026-12-15).  phi_cpg / phi_upa impose selection against CpG
++and UpA.  A codon's weight is multiplied by phi_cpg**(CpG count) * phi_upa**(UpA count),
++counting the dinucleotides WITHIN the codon (positions 1-2 and 2-3).  The factor is applied to
++the TARGET codon of every substitution, i.e. q_ij -> q_ij * f_j, which leaves the process
++reversible with stationary distribution proportional to pi_F3X4 * f, so the symmetric
++eigendecomposition in eig() stays valid and nothing else changes.  phi = 1 recovers the
++original model exactly.  LIMIT: a site-independent codon model cannot see the codon-BOUNDARY
++dinucleotide (position 3 of one codon with position 1 of the next); that term needs a
++context-dependent simulator.
+ Site heterogeneity: discrete gamma (ncat categories, mean 1, shape alpha), optionally with a rate-0 invariant
+ class, taken from the IQ-TREE fit (cat_rates / cat_probs).  A rate-0 class gives P = identity, so it needs no special case.
+ """
+@@ -32,9 +41,21 @@
+ TRANSITIONS = {("A", "G"), ("G", "A"), ("C", "T"), ("T", "C")}
+ 
+ 
+-def codon_stationary(pi_pos):
++def dinuc_selection(phi_cpg=1.0, phi_upa=1.0):
++    """Per-codon selection factor from the CpG and UpA dinucleotides inside the codon."""
++    f = np.ones(61)
++    for i, c in enumerate(SENSE):
++        n_cpg = sum(1 for p in (0, 1) if c[p:p + 2] == "CG")
++        n_upa = sum(1 for p in (0, 1) if c[p:p + 2] == "TA")
++        f[i] = (phi_cpg ** n_cpg) * (phi_upa ** n_upa)
++    return f
++
++
++def codon_stationary(pi_pos, fsel=None):
+     pi_pos = np.asarray(pi_pos, float)
+     pi = np.array([np.prod([pi_pos[p, NT.index(c[p])] for p in range(3)]) for c in SENSE])
++    if fsel is not None:
++        pi = pi * np.asarray(fsel, float)
+     return pi / pi.sum()
+ 
+ 
+@@ -65,11 +86,16 @@
+ 
+ 
+ class CodonModel:
+-    def __init__(self, pi_pos, kappa, omega, alpha, ncat=4, cat_rates=None, cat_probs=None):
++    def __init__(self, pi_pos, kappa, omega, alpha, ncat=4, cat_rates=None, cat_probs=None,
++                 phi_cpg=1.0, phi_upa=1.0):
+         self.pi_pos = np.asarray(pi_pos, float)
+         self.kappa, self.omega, self.alpha, self.ncat = float(kappa), float(omega), float(alpha), int(ncat)
+-        self.pi = codon_stationary(self.pi_pos)
++        self.phi_cpg, self.phi_upa = float(phi_cpg), float(phi_upa)
++        self.fsel = dinuc_selection(self.phi_cpg, self.phi_upa)
++        self.pi = codon_stationary(self.pi_pos, self.fsel)
+         self.Rsyn, self.Rnon = rate_parts(self.pi_pos, self.kappa)
++        self.Rsyn = self.Rsyn * self.fsel[None, :]      # q_ij -> q_ij * f_j, still reversible
++        self.Rnon = self.Rnon * self.fsel[None, :]
+         self.c0 = float((self.pi * (self.Rsyn + self.omega * self.Rnon).sum(1)).sum())
+         if cat_rates is None:
+             self.cat_rates = gamma_category_rates(self.alpha, self.ncat)

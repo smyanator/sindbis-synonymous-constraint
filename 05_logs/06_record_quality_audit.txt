@@ -1,0 +1,69 @@
+============================================================================
+RECORD QUALITY AUDIT
+============================================================================
+Input: ../00_raw_data/sindbis_all_20261010.fasta   (232 records)
+
+----------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------
+  Records with NO quality flag: 218
+  Records with >=1 flag:        14
+
+  COMPOSITE        1 record(s)
+  LAB_CLONE        2 record(s)
+  LIKE             3 record(s)
+  MAG              1 record(s)
+  OTHER_VIRUS      5 record(s)
+  UNVERIFIED       3 record(s)
+
+----------------------------------------------------------------------------
+FLAG: COMPOSITE
+----------------------------------------------------------------------------
+  J02363.1       Sindbis virus (hrsp and wild-type strains) complete genome
+                 also: LAB_CLONE
+
+----------------------------------------------------------------------------
+FLAG: LAB_CLONE
+----------------------------------------------------------------------------
+  J02363.1       Sindbis virus (hrsp and wild-type strains) complete genome
+                 also: COMPOSITE
+  OR882082.1     Sindbis virus strain TR339, complete genome
+
+----------------------------------------------------------------------------
+FLAG: LIKE
+----------------------------------------------------------------------------
+  AF103734.1     Sindbis-like virus YN87448, complete genome
+  U38304.1       Sindbis-like virus isolate Girdwood S.A., complete genome
+  U38305.1       Sindbis-like virus isolate S.A.AR86, complete genome
+
+----------------------------------------------------------------------------
+FLAG: MAG
+----------------------------------------------------------------------------
+  PP496991.1     MAG: Sindbis virus isolate 67 Banyo, complete genome
+
+----------------------------------------------------------------------------
+FLAG: OTHER_VIRUS
+----------------------------------------------------------------------------
+  HM147984.1     Babanki virus, complete genome
+  KF981618.1     Kyzylagach virus strain LEIV-65A, complete genome
+  M69205.1       Ockelbo virus strain Edsbyn, complete genome
+  MF409178.1     Babanki virus isolate HB741570, complete genome
+  MG679374.1     Sindbis virus strain Kyzylagach LEIV-65A, complete genome
+
+----------------------------------------------------------------------------
+FLAG: UNVERIFIED
+----------------------------------------------------------------------------
+  KY616984.1     UNVERIFIED: Sindbis virus isolate BUD_12001_KENYA_2010, comple
+  KY616986.1     UNVERIFIED: Sindbis virus isolate KSM_1008_KENYA_2007, complet
+  MG182396.1     UNVERIFIED: Sindbis virus isolate 18953, complete genome
+
+----------------------------------------------------------------------------
+POSSIBLE DUPLICATE STRAINS (same strain name, different accession)
+----------------------------------------------------------------------------
+  leiv-9298                    MG679381.1, JQ771799.1
+  treatment6_population144     KT121632.1, KT121726.1
+
+============================================================================
+NEXT: decide on each flagged record and WRITE THE REASON DOWN.
+Nothing here is excluded automatically.
+============================================================================

@@ -1,0 +1,3 @@
+tag	gene	window	sequences	codons	ml_tree_length	model	R	z_at_obsexp_0.7	min_obsexp_z2	min_obsexp_z3
+BROAD	nsP123	15	67	2011	6.6857	GTR+F+I+R2	1.7532	2.037	0.705	0.558
+BROAD	nsP123	25	67	2011	6.6857	GTR+F+I+R2	1.7532	2.630	0.772	0.658

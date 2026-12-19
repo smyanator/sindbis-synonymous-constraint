@@ -1,0 +1,19 @@
+### preflight 2026-11-10 22:21:31
+biopython 1.88
+mafft:   v7.526 (2024/Apr/26)
+iqtree:  IQ-TREE version 3.1.4 for MacOS ARM 64-bit built Sep 29 2026
+hyphy:   HYPHY 2.5.104(MP) for Darwin on arm64 ARM Neon SIMD zlib (v1.3.2)
+native synplot2: present
+raw-data hash lines not OK: 0 (expected 0)
+ok  02_intermediate/fresco_STRICT61WHATAROA/structural/structural.codon.fasta
+ok  02_intermediate/fresco_STRICT61WHATAROA/structural/structural.treefile
+ok  02_intermediate/codon_aln_STRICT61_WHATAROA/structural.codon.aln.fasta
+ok  02_intermediate/fresco_BROAD/nsP123/nsP123.codon.fasta
+ok  02_intermediate/fresco_BROAD/nsP123/nsP123.treefile
+ok  02_intermediate/codon_aln_BROAD/nsP123.codon.aln.fasta
+ok  02_intermediate/fresco_BROAD/nsP4/nsP4.codon.fasta
+ok  02_intermediate/fresco_BROAD/nsP4/nsP4.treefile
+ok  02_intermediate/codon_aln_BROAD/nsP4.codon.aln.fasta
+ok  FRESCO.bf
+analysis plan: NOT SIGNED (bstill and fresco will refuse)
+### preflight OK

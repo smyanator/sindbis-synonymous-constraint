@@ -1,0 +1,4 @@
+### GARD 2026-11-11 21:42:07 -> 03_results/recombination/gard_final_20261111_214207
+NOTE: needs ENV=TOLERATE_NUMERICAL_ERRORS=1 (HyPhy stops on a 0.001-log-likelihood mismatch otherwise; verified on a slice).
+NOTE: runtime at full size was NOT measured. A 270-nt, 51-taxon slice took 13 s. Expect much longer; run it overnight.
+--- STRICT61WHATAROA structural start 21:42:07

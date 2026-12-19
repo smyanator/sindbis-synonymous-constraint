@@ -1,0 +1,8 @@
+genome gi|379765038|ref|NC_016961.1|: 11616 nt; CDS 7526..11266 = 3741 nt
+CDS checks passed: ATG start, stop codon TAA, no internal stop, 1246 aa
+existing alignment: 71 sequences, 1252 codon columns
+stripped 5 all-gap codon column(s) before MAFFT (original numbering): [1102, 1103, 1104, 1105, 1106]
+MAFFT --add: new alignment has 1249 columns; 2 inserted for the new sequence; existing alignment verified unchanged
+final codon alignment: 72 sequences x 1249 codon columns; all rows in frame, no internal stops, translation reproduces the protein alignment
+wrote 02_intermediate/codon_aln_STRICT61_WHATAROA/structural.codon.aln.fasta and 02_intermediate/codon_aln_STRICT61_WHATAROA/column_map.tsv
+NC_016961.1 vs NC_001547.1: 980 identical columns of 1245 reference residues (78.7%; compare 78.8% from the pairwise BLOSUM62 alignment)

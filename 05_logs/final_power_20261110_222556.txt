@@ -1,0 +1,5 @@
+### power re-derivation 2026-11-10 22:25:56  (blinded: columns 3 and 4 only)
+PASS  STRICT61WHATAROA structural: R now 1.6745, logged R 1.6745
+PASS  BROAD nsP123: R now 1.7532, logged R 1.7532
+PASS  BROAD nsP4: R now 1.9639, logged R 1.9641
+### power done, failures: 0

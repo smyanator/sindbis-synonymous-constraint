@@ -1,0 +1,38 @@
+# EXCLUSION LIST VERIFICATION
+# Independent human check of every accession excluded by 01_scripts/06_build_scenario.py
+# Verified by SR 2026-10-13; rows 9-12 re-checked 2026-10-14.
+# Each row filled by opening https://www.ncbi.nlm.nih.gov/nuccore/<ACCESSION> and
+# reading LOCUS (bp), DEFINITION, ORGANISM and FEATURES/source by eye.
+#
+# verdict: CONFIRMED = record says what claimed_reason says
+#          WRONG     = record contradicts claimed_reason
+#          AMBIGUOUS = record unclear, or the call is a judgement call
+#
+# RESULT: 14 CONFIRMED, 2 AMBIGUOUS, 0 WRONG.
+#   MG679374 -> moved from OTHER_SPECIES to DISPUTED_TAXONOMY; tested in the
+#               KYZYLAGACH_IN scenario (tree length 0.9248 -> 0.9340).
+#   OR882082 -> exclusion stands, stated reason was wrong; rewritten to rest on
+#               published provenance. Citation still outstanding.
+#
+# METHOD NOTE (2026-10-14): the first pass used Cmd+F for the string MAG and
+# reported it present on nearly every record. False positive: MAG matches
+# Met-Ala-Gly in the CDS protein translation. The UNVERIFIED and MAG flags are
+# PREFIXES on the DEFINITION line and must be read there, not searched for.
+#
+accession	group	claimed_reason	bp	organism_field	definition_snippet	verdict	notes	date_checked	checked_by
+HM147984	OTHER_SPECIES	Babanki virus (title names a different virus)	11739	Babanki virus	Babanki virus, complete genome	CONFIRMED	ORGANISM and DEFINITION both name Babanki virus	2026-10-13	SR
+MF409178	OTHER_SPECIES	Babanki virus isolate HB741570	11714	Babanki virus	Babanki virus isolate HB741570, complete genome	CONFIRMED	ORGANISM and DEFINITION both name Babanki virus	2026-10-13	SR
+KF981618	OTHER_SPECIES	Kyzylagach virus strain LEIV-65A	11592	Kyzylagach virus	Kyzylagach virus strain LEIV-65A, complete genome	CONFIRMED	strain=LEIV-65A; NCBI curates this record as Kyzylagach virus	2026-10-13	SR
+MG679374	DISPUTED_TAXONOMY	Kyzylagach LEIV-65A deposited under the SINV name	11656	Sindbis virus	Sindbis virus strain Kyzylagach LEIV-65A, complete genome	AMBIGUOUS	ORGANISM says Sindbis virus; only strain=Kyzylagach LEIV-65A says otherwise. KF981618 carries the SAME strain but is curated as Kyzylagach virus. Judgement call, not a fact.	2026-10-13	SR
+AF103734	SINDBIS_LIKE	title states Sindbis-like virus YN87448	11717	Sindbis-like virus YN87448	Sindbis-like virus YN87448, complete genome	CONFIRMED	Sindbis-like appears in both ORGANISM and DEFINITION	2026-10-13	SR
+U38304	SINDBIS_LIKE	title states Sindbis-like virus isolate Girdwood S.A.	11717	Sindbis-like virus	Sindbis-like virus isolate Girdwood S.A., complete genome	CONFIRMED	Sindbis-like appears in both ORGANISM and DEFINITION	2026-10-13	SR
+U38305	SINDBIS_LIKE	title states Sindbis-like virus isolate S.A.AR86	11663	Sindbis-like virus	Sindbis-like virus isolate S.A.AR86, complete genome	CONFIRMED	Sindbis-like appears in both ORGANISM and DEFINITION	2026-10-13	SR
+M69205	OCKELBO	Ockelbo virus strain Edsbyn (SINV genotype I subtype)	11706	Ockelbo virus	Ockelbo virus strain Edsbyn, complete genome	CONFIRMED	strain=Edsbyn 82-5. Taxonomic status handled by the NO_OCKELBO scenario.	2026-10-13	SR
+KY616984	QUALITY_FLAGGED	GenBank UNVERIFIED	11531	Sindbis virus	UNVERIFIED: Sindbis virus isolate BUD_12001_KENYA_2010, complete genome	CONFIRMED	UNVERIFIED prefix read on the DEFINITION line (re-checked 2026-10-14)	2026-10-14	SR
+KY616986	QUALITY_FLAGGED	GenBank UNVERIFIED	11531	Sindbis virus	UNVERIFIED: Sindbis virus isolate KSM_1008_KENYA_2007, complete genome	CONFIRMED	UNVERIFIED prefix read on the DEFINITION line (re-checked 2026-10-14)	2026-10-14	SR
+MG182396	QUALITY_FLAGGED	GenBank UNVERIFIED	11600	Sindbis virus	UNVERIFIED: Sindbis virus isolate 18953, complete genome	CONFIRMED	UNVERIFIED prefix read on the DEFINITION line. Isolate is 18953, not 18053 as first transcribed.	2026-10-14	SR
+PP496991	QUALITY_FLAGGED	MAG (metagenome-assembled, not from an isolate)	11691	Sindbis virus	MAG: Sindbis virus isolate 67 Banyo, complete genome	CONFIRMED	MAG prefix read on the DEFINITION line (re-checked 2026-10-14)	2026-10-14	SR
+OR882082	LAB_CONSTRUCTS	TR339 laboratory infectious clone	11703	Sindbis virus	Sindbis virus strain TR339, complete genome	AMBIGUOUS	Record says only strain=TR339 and does NOT state clone anywhere. Exclusion defensible on TR339 published provenance, but the reason as written claimed the record said something it does not. Rewritten 2026-10-14; CITATION STILL OUTSTANDING.	2026-10-13	SR
+J02363	LAB_CONSTRUCTS	composite record, hrsp and wild-type strains	11703	Sindbis virus	Sindbis virus (hrsp and wild-type strains) complete genome	CONFIRMED	DEFINITION itself names two strains and the record documents position-level differences between them	2026-10-13	SR
+JQ771799	DUPLICATES	duplicate of MG679381 (both strain LEIV-9298); excluded	11581	Sindbis virus	Sindbis virus strain LEIV-9298, complete genome	CONFIRMED	Same strain as MG679381 and 136 bp shorter, so correctly the one dropped	2026-10-13	SR
+MG679381	KEPT (control)	kept as the longer record of the LEIV-9298 pair	11717	Sindbis virus	Sindbis virus strain LEIV-9298, complete genome	CONFIRMED	11717 bp vs 11581 bp for JQ771799; the longer record was kept	2026-10-13	SR

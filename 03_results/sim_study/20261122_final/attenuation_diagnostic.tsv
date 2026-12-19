@@ -1,0 +1,13 @@
+partition	planted_synonymous_rate	pair_class	n_pairs_in_class	true_ratio_of_synonymous_differences_planted_vs_other
+nsP123	0.50	short	59	0.538
+nsP123	0.50	long	8	0.821
+nsP123	0.20	short	59	0.195
+nsP123	0.20	long	8	0.551
+nsP4	0.50	short	43	0.607
+nsP4	0.50	long	8	0.830
+nsP4	0.20	short	43	0.233
+nsP4	0.20	long	8	0.613
+structural	0.50	short	55	0.491
+structural	0.50	long	7	0.802
+structural	0.20	short	55	0.205
+structural	0.20	long	7	0.530

@@ -1,0 +1,23 @@
+Alignment written: 03_results/syn_vs_shape_PASSAGE_IN_20261029_aligned.fasta
+Reference MF459683: 11717 nt; SHAPE table: 11717 positions
+ORFs from --cds (verify against the NCBI record): [(60, 7613), (7662, 11396)]
+==========================================================================
+PER-CODON SYNONYMOUS VARIABILITY vs SHAPE REACTIVITY  [02_intermediate/scenario_PASSAGE_IN.fasta]
+==========================================================================
+ORFs used (reference coordinates, 1-based): 60-7613, 7662-11396
+Codons in analysis: 3631  (of 3763 codons in ORFs)
+Mean reactivity of analysed codons: 0.535
+
+A. Association (partial Spearman, controls: syn sites, codon GC, local GC, ORF)
+   raw Spearman rho        = +0.0396
+   partial Spearman rho    = +0.0712   circular-shift p = 0.0002 (two-sided)
+   Pre-specified direction: rho > 0 (more synonymous variability where reactivity is higher).
+
+B. Both tails of synonymous variability (deciles of pi_syn)
+   CONSTRAINED tail   (lowest 10%, n=394, pi_syn <= 0.0000): mean reactivity differs from overall by -0.0372, p = 0.0315
+   NON-CONSTRAINED tail (highest 10%, n=371, pi_syn >= 0.2451): mean reactivity differs from overall by +0.0265, p = 0.1158
+   High tail minus low tail = +0.0637, p = 0.014
+
+Reminder: a result with 18 independent sequences and saturating third positions
+is a statement about THIS alignment. Report the power limit alongside it.
+Wrote 03_results/syn_vs_shape_PASSAGE_IN_20261029_report.txt and 03_results/syn_vs_shape_PASSAGE_IN_20261029_codons.tsv

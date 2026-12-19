@@ -1,0 +1,17 @@
+# Intermediate and regenerable products
+02_intermediate/
+
+# Vendored synplot2 build. Its author's terms do not permit redistribution.
+# Obtain it from https://github.com/AndrewFirth12/synplot2
+99_vendor_synplot2/
+
+# Bulk simulation records, kept out of version control for size
+03_results/sim_study/**/study.jsonl
+03_results/sim_study/**/replicates/
+03_results/openrdp/
+
+__pycache__/
+*.pyc
+*.bak
+.DS_Store
+errors.log

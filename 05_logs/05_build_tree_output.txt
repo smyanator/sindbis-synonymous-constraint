@@ -1,0 +1,47 @@
+==========================================================================
+ALIGNMENT AND TREE
+==========================================================================
+Input: ../02_intermediate/sindbis_field_isolates.fasta  (87 sequences)
+
+--------------------------------------------------------------------------
+1. MULTIPLE SEQUENCE ALIGNMENT (FAMSA)
+--------------------------------------------------------------------------
+Aligned length: 11988 columns
+Ungapped input lengths: 11367 to 11781
+Gap columns added: 207
+
+Alignment written: ../02_intermediate/field_isolates_aligned.fasta
+
+--------------------------------------------------------------------------
+2. ALIGNMENT QUALITY CHECK
+--------------------------------------------------------------------------
+Columns with <=20% gaps (well covered): 11505 (96.0%)
+Columns with >50% gaps (suspect):       379 (3.2%)
+
+--------------------------------------------------------------------------
+3. DISTANCE MATRIX AND NEIGHBOUR-JOINING TREE
+--------------------------------------------------------------------------
+Computing identity distances ...
+Building NJ tree ...
+Tree written: ../02_intermediate/field_isolates_nj.newick
+
+==========================================================================
+4. TREE LENGTH  --  the quantity that decides FRESCo's feasibility
+==========================================================================
+Tips (sequences):              87
+Branches with a length:        173
+
+TOTAL TREE LENGTH:             1.0174 substitutions/site
+Mean root-to-tip distance:     0.1305
+Max root-to-tip distance:      0.1450
+Longest single branch:         0.1232
+Median branch length:          0.001222
+
+INTERPRETATION GUIDE (rule of thumb, state it as such)
+  < 0.1   very little change; codon models will struggle
+  0.1-1   workable, improving with more taxa
+  > 1     substantial signal
+
+Remember limitation 2 in the docstring: identity distance saturates,
+so this total is a LOWER BOUND on true divergence.
+==========================================================================

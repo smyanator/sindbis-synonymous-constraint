@@ -1,0 +1,52 @@
+### BROAD_noMG nsP123  2026-11-28 20:56:21
+removed ['MG779534.1']: 75 -> 74 sequences, wrote 02_intermediate/codon_aln_BROAD_noMG/nsP123.codon.aln.fasta
+alignment: 74 sequences x 6033 columns
+--codon-aln mode: treating the whole alignment as one gene, 2011 codons
+collapsed 8 exact duplicate sequence(s):
+    dropped GU361118.2     (identical to GU361116.2)
+    dropped PP879153.1     (identical to PP879149.1)
+    dropped PP879154.1     (identical to PP879152.1)
+    dropped PP879156.1     (identical to PP879152.1)
+    dropped PP879160.1     (identical to PP879152.1)
+    dropped PZ055498.1     (identical to PZ055497.1)
+    dropped PZ055499.1     (identical to PZ055497.1)
+    dropped PZ246733.1     (identical to PZ055497.1)
+sequences after dereplication: 66
+
+nsP123           2011 codons, all 6033 columns kept
+    sequences with an internal in-frame stop: 0
+
+sanitized 66 of 66 names for FRESCo (letters, digits, underscore only)
+
+no --tree given: build the tree AFTER this step, on the sanitized FASTA written
+below, so the names match by construction and nothing needs pruning.
+wrote 02_intermediate/fresco_BROAD_noMG/nsP123/nsP123.codon.fasta  (66 seqs x 2011 codons)
+wrote 02_intermediate/fresco_BROAD_noMG/nsP123/runFRESCO_nsP123_w15.bf
+wrote 02_intermediate/fresco_BROAD_noMG/nsP123/runFRESCO_nsP123_w25.bf
+
+NEXT: prove the install on the authors' HBV sample first:
+        cd 01_scripts/md/FRESCO_code && hyphy runFRESCO.bf | head
+      Then run yours:
+        hyphy 02_intermediate/fresco_BROAD_noMG/nsP123/runFRESCO_<gene>_w<N>.bf > fresco_<gene>_w<N>.tsv
+      p-values in column 11 are UNCORRECTED. Apply multiple-testing correction.
+### iqtree  20:56:23
+### script 29  20:58:03
+sequences      : 66
+alignment len  : [6033]
+codons w/ 1-2 gaps: 0  -> OK
+tree leaves     : 66
+
+wrote 66 sequence files + pairs.txt -> 02_intermediate/synplot2_BROAD_noMG/nsP123
+pairs           : 66 (equals leaf count, so each branch is crossed twice)
+
+Next, on the Mac with synplot2 compiled and on PATH:
+    cd 02_intermediate/synplot2_BROAD_noMG/nsP123 && synplot2 pairs.txt
+### synplot2  20:58:04
+pairs processed: 66 | taxa in tour: 66 | plot rows: 2011
+RESULT BROAD_noMG nsP123: sequences=66 codons=2011 ML_tree_length=6.6521 model=GTR+F+I+R2 R=1.7510
+  w=15: z at obs/exp 0.7 = 2.03 | min detectable obs/exp z=2 0.705, z=3 0.558
+  w=25: z at obs/exp 0.7 = 2.63 | min detectable obs/exp z=2 0.772, z=3 0.657
+  sha256 synplot_data.txt: e950f91d40035a4fb378fbd87470db69476242504ea55270c3e57e56548e5c6d
+  sha256 synplot_plot.txt: bcc641095b2c7e75ba77c5788553639f9b9e54d8bba004575552ace97d604126
+  sha256 pairs.txt: 0c46983d23eba9a86a3b2b24e24f2482c225b00a6b04831d8008ac6dd1126ff0
+### done  20:58:04

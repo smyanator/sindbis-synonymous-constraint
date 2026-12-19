@@ -1,0 +1,4 @@
+genome gi|379765038|ref|NC_016961.1|: 11616 nt; CDS 7526..11266 = 3741 nt
+CDS checks passed: ATG start, stop codon TAA, no internal stop, 1246 aa
+existing alignment: 71 sequences, 1252 codon columns
+FAIL: MAFFT changed the existing alignment for NC_001547.1

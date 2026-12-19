@@ -1,0 +1,35 @@
+============================================================================
+SCENARIO: PASSAGE_IN
+============================================================================
+Exclusion groups applied: OTHER_SPECIES, DISPUTED_TAXONOMY, SINDBIS_LIKE, QUALITY_FLAGGED, LAB_CONSTRUCTS, DUPLICATES
+Plus the standing host filter (rodent/primate cell lines).
+HOST FILTER EXEMPTION: 145 accessions from EXPERIMENTAL_EVOLUTION are admitted past
+  the host filter in this scenario, so their effect can be
+  measured instead of assumed.
+
+----------------------------------------------------------------------------
+EXCLUSIONS BY RECORD (named, with reasons)
+----------------------------------------------------------------------------
+  AF103734     [SINDBIS_LIKE] title states "Sindbis-like virus YN87448"
+  HM147984     [OTHER_SPECIES] Babanki virus (ORGANISM = Babanki virus; verified 2026-10-13 by SR against GenBank)
+  J02363       [LAB_CONSTRUCTS] composite record; DEFINITION reads "(hrsp and wild-type strains)" (verified 2026-10-13 by SR)
+  JQ771799     [DUPLICATES] duplicate of MG679381 (both strain LEIV-9298); MG679381 kept as the longer record
+  KF981618     [OTHER_SPECIES] Kyzylagach virus strain LEIV-65A (ORGANISM = Kyzylagach virus; verified 2026-10-13 by SR)
+  KY616984     [QUALITY_FLAGGED] GenBank UNVERIFIED
+  KY616986     [QUALITY_FLAGGED] GenBank UNVERIFIED
+  MF409178     [OTHER_SPECIES] Babanki virus isolate HB741570 (ORGANISM = Babanki virus; verified 2026-10-13 by SR)
+  MG182396     [QUALITY_FLAGGED] GenBank UNVERIFIED
+  MG679374     [DISPUTED_TAXONOMY] ORGANISM says "Sindbis virus"; /strain says "Kyzylagach LEIV-65A". NCBI curates KF981618 (same strain) as Kyzylagach virus. Judgement call, tested in KYZYLAGACH_IN.
+  OR882082     [LAB_CONSTRUCTS] strain TR339. The GenBank record does not state "clone". TR339 is a virus derived from a cDNA clone of the DEDUCED CONSENSUS sequence of SINV strain AR339: the consensus was reconstructed and cloned by McKnight et al. 1996, J Virol 70(3):1981-1989 (PMID 8627724), and the resulting virus is named and characterised as TR339 by Klimstra et al. 1998, J Virol 72(9):7357-7366 (PMID 9696832), which states: "Virus (TR339) was derived from a cDNA clone representing the consensus sequence of strain AR339". Excluded as a laboratory construct on that published provenance, NOT on the record text. Note the construct is a consensus reconstruction, so it is not a field isolate and does not represent an independent evolutionary sample.
+  PP496991     [QUALITY_FLAGGED] MAG (metagenome-assembled, not from an isolate)
+  U38304       [SINDBIS_LIKE] title states "Sindbis-like virus isolate Girdwood S.A."
+  U38305       [SINDBIS_LIKE] title states "Sindbis-like virus isolate S.A.AR86"
+
+Excluded by host annotation (cell lines): 0
+  also named in EXPERIMENTAL_EVOLUTION: 0
+  caught ONLY by the host string: 0 
+
+KEPT: 218 sequences
+
+Written: 02_intermediate/scenario_PASSAGE_IN.fasta
+============================================================================

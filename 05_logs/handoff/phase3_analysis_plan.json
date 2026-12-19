@@ -1,0 +1,27 @@
+{
+  "description": "Run OpenRDP RDP method on synthetic genomes from three versions",
+  "versions": [
+    "v1_unplanted",
+    "v2_synonymous",
+    "v3_non-synonymous"
+  ],
+  "partitions": [
+    "nsP123_BROAD",
+    "nsP4_BROAD",
+    "structural_STRICT61WHATAROA"
+  ],
+  "n_replicates": 50,
+  "openrdp_method": "RDP",
+  "openrdp_parameters": {
+    "method": "RDP",
+    "timeout_seconds": 600
+  },
+  "analysis_steps": [
+    "For each version \u00d7 partition combination:",
+    "  1. Load all 50 synthetic replicate FASTAs",
+    "  2. Run OpenRDP RDP method on each",
+    "  3. Collect CSV outputs (recombination calls)",
+    "  4. Tabulate: p-value distribution, % windows at p\u22640.05, mean false-positive rate",
+    "Compare FP rates across versions to test: does constraint affect detection specificity?"
+  ]
+}
