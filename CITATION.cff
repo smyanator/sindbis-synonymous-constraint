@@ -10,5 +10,5 @@ authors:
   - family-names: Reddy
     given-names: Smyan
     orcid: "https://orcid.org/0009-0001-6068-7540"
-repository-code: "https://github.com/smyanator/sindbis-main"
+repository-code: "https://github.com/smyanator/sindbis-synonymous-constraint"
 license: MIT
