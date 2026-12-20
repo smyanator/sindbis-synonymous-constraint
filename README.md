@@ -1,6 +1,6 @@
 # Sindbis synonymous-constraint calibration
 
-Code, summary results and figures for a calibration and power study of sliding-window
+Code, summary results, and figures for a calibration and power study of sliding-window
 synonymous-constraint scans in the Sindbis virus (SINV) genome.
 
 The study asks how much synonymous constraint a comparative window scan can actually
@@ -76,7 +76,7 @@ Exploratory analyses that the manuscript does not report — FRESCo scans, RNA s
 support work and record-provenance tables — are deliberately excluded so that everything
 in this repository corresponds to a claim in the paper.
 
-## Licence
+## License
 
 Code in `01_scripts/` and `run_pipeline.sh` is MIT licensed (`LICENSE`).
 Data, figures and results in `00_raw_data/`, `03_results/`, `04_figures/` and `05_logs/`
