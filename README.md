@@ -60,11 +60,15 @@ available from the author on request.
 synplot2 is not redistributed here. Its author's terms do not permit redistribution;
 obtain it from https://github.com/AndrewFirth12/synplot2 and build it from source.
 
+<<<<<<< Updated upstream
 Several internal working documents are referred to by the scripts and the step
 instructions but are not part of this repository: the project roadmap, the lab
 notebook, the pre-registration analysis plan, the broadening result note, the
 outreach correspondence, and the `FINAL_RUN/` driver scripts. Where a script
 cites one, it is marked "not included here".
+=======
+## License
+>>>>>>> Stashed changes
 
 Two consequences are worth stating plainly. `55_window_scan_unblinded.py` reads
 the analysis plan before it will run, so from a clean clone its gate cannot pass
