@@ -1,3 +1,0 @@
-tag	gene	window	sequences	codons	ml_tree_length	model	R	z_at_obsexp_0.7	min_obsexp_z2	min_obsexp_z3
-STRICT61	structural	15	61	1252	2.1566	GTR+F+I+G4	1.5337	1.782	0.663	0.495
-STRICT61	structural	25	61	1252	2.1566	GTR+F+I+G4	1.5337	2.301	0.739	0.609

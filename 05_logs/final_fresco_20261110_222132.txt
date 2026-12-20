@@ -1,4 +1,0 @@
-REFUSING TO RUN 'fresco'.
-ANALYSIS_PLAN_syn_vs_shape.md still has a blank 'Signed and dated' line. README rule 5: write the hypothesis and sign it BEFORE
-the analysis that could confirm or contradict it. Fill in your predictions in your own words, sign and date it, then rerun.
-(This is a convenience check on one line of text. It cannot judge whether the plan is complete.)

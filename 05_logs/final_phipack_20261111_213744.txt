@@ -1,5 +1,0 @@
-### PhiPack 2026-11-11 21:37:44 -> 03_results/recombination/phipack_final_20261111_213744   (p = 0.00e+00 means p < 0.001, with 1000 permutations)
-partition	n_sequences	NSS_p	MaxChi2_p	PHI_permutation_p	PHI_normal_p
-STRICT61WHATAROA_structural	62	5.00e-03	0.00e+00	6.38e-01	6.45e-01
-BROAD_nsP123	67	0.00e+00	0.00e+00	1.52e-01	1.41e-01
-BROAD_nsP4	51	1.00e-03	0.00e+00	4.60e-02	5.79e-02

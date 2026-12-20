@@ -1,6 +1,0 @@
-synplot2 reproduction check, 2026-11-22 02:43:27  (binary SHA-256 first 16: 810542adfa9849cf)
-Inputs: pairs.txt + per-sequence FASTA files in the live 02_intermediate/synplot2_* folders. Outputs are compared by SHA-256 only; the observed column is never read.
-nsP123: exit=0 pairs processed 67 of 67 | synplot_data.txt MATCH | synplot_plot.txt MATCH | stored outputs last modified 2026-11-10 21:09:53
-nsP4: exit=0 pairs processed 51 of 51 | synplot_data.txt MATCH | synplot_plot.txt MATCH | stored outputs last modified 2026-11-10 21:10:06
-structural: exit=0 pairs processed 62 of 62 | synplot_data.txt MATCH | synplot_plot.txt MATCH | stored outputs last modified 2026-11-10 21:59:43
-R from stored synplot_plot.txt columns 3 and 4 only: see validation/validate_summary.json (R_rederived).

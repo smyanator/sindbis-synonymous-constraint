@@ -1,4 +1,0 @@
-partition,null_version,n,NSS_median,MaxChi2_median,PHI_median,NSS_p_le_0_05,MaxChi2_p_le_0_05,PHI_p_le_0_05,real_NSS,real_MaxChi2,real_PHI,null_frac_NSS_as_extreme_as_real,null_frac_MaxChi2_as_extreme_as_real,null_frac_PHI_as_extreme_as_real
-nsP123,null,100,0.9704999999999999,0.6,0.7475,0.0,0.03,0.02,0.0,0.001,0.141,0.0,0.0,0.05
-nsP4,null,100,0.7905,0.615,0.3175,0.01,0.02,0.09,0.006,0.0,0.062,0.0,0.0,0.1
-structural,null,100,0.8925000000000001,0.5745,0.373,0.0,0.03,0.07,0.004,0.0,0.619,0.0,0.0,0.67
