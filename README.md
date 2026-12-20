@@ -1,87 +1,117 @@
 # Sindbis synonymous-constraint calibration
 
-Code, summary results, and figures for a calibration and power study of sliding-window
-synonymous-constraint scans in the Sindbis virus (SINV) genome.
+A pipeline for calibrating sliding-window synonymous-constraint scans against
+codon-model simulations, and for measuring what such a scan can detect in a
+given alignment.
 
-The study asks how much synonymous constraint a comparative window scan can actually
-detect in a dataset of this depth. Constraint-free alignments are simulated under
-codon-substitution models fitted to each genome partition, window thresholds are
-calibrated against those simulations, and synthetic constraint of known strength and
-width is planted to measure recovery.
+The method asks a question you should answer before trusting any constraint
+scan: given this alignment's depth and divergence, how much synonymous
+constraint would an element need before the scan could see it? It answers by
+simulating constraint-free alignments under a codon model fitted to your data,
+calibrating window thresholds against those simulations, then planting
+synonymous constraint of known strength and width and measuring how often the
+scan recovers it.
 
-**No empirical constraint scan is reported.** The observed synonymous counts remain
-blinded pending pre-registration lock; all calibration here was carried out without
-reading them.
+This repository holds the pipeline, not a dataset. It was written for Sindbis
+virus, but nothing in it is specific to Sindbis: run it on any set of
+codon-aligned viral coding sequences.
 
-## Layout
+## What you need to supply
 
-| Path | Contents |
-|---|---|
-| `00_raw_data/` | Input sequence alignments and metadata. Treat as read-only. |
-| `01_scripts/` | Numbered analysis pipeline, run in order. |
-| `03_results/` | Summary tables, thresholds and reports cited by the manuscript. |
-| `04_figures/` | Final figures and the CSV data they are drawn from. |
-| `05_logs/` | Run logs for the analyses above. |
-| `config_*.json` | Simulation configs; paths are relative to the repository root. |
-| `run_pipeline.sh` | Driver for the main analysis chain. |
+| Input | Format | Notes |
+|---|---|---|
+| Coding sequences | FASTA, nucleotide | Near-complete genomes of one virus species. One record per sequence; the header's first token is used as the taxon name. |
+| Sequence metadata | CSV | One row per accession. The pipeline reads `accession`, `length`, `country`, `collection_date` and `host`. Extra columns are ignored. |
+| Outgroup sequences | FASTA, nucleotide | Optional. One or two related species, to raise tree length. Supplied as separate files, not merged into the main set. |
+| GenBank flatfile | `.gb` | Optional. Needed only for the record-provenance audit in `05_flag_record_quality.py` and `13_provenance_audit.py`. |
+
+Sequences must be coding regions you can align in frame. The pipeline splits
+the genome into partitions you define, and every partition is treated as a
+codon alignment: length divisible by three, no internal stop codons, gaps in
+whole codons. `15_verify_orfs_and_tf.py` checks ORF coordinates against the
+reference sequence before anything else runs.
+
+Scale: the method is designed for tens of sequences, not thousands. Pairwise
+steps are O(n²), and above the threshold set in `01_validate_dataset.py` the
+divergence estimate is taken from a seeded random subsample.
+
+## Dependencies
+
+Python 3.11 with NumPy and SciPy. Biopython for the metadata and alignment
+scripts. IQ-TREE 3.1.4 for tree inference and the codon-model fits. HyPhy
+2.5.104 for GARD. PhiPack for the recombination screen. MAFFT for alignment.
+
+`FINAL_RUN/environment_final.yml` pins the versions the reported analyses used.
+
+synplot2 is not included here. Its author does not permit redistribution;
+obtain it from https://github.com/AndrewFirth12/synplot2 and build it from
+source. The scripts expect the compiled binary's path in the config file.
 
 ## Running it
 
-Requires Python 3.11 with NumPy and SciPy, plus IQ-TREE 3.1.4 and HyPhy 2.5.104 on the
-path. Reported analyses were run on macOS arm64 with NumPy 2.4.6 and SciPy 1.17.1.
+Scripts are numbered in execution order. Run them from the repository root.
 
 ```sh
-./run_pipeline.sh
+# 1. Does your dataset support the analysis at all?
+python3 01_scripts/01_validate_dataset.py your_sequences.fasta
+
+# 2. Audit record quality, then build an inclusion scenario
+python3 01_scripts/05_flag_record_quality.py your_sequences.fasta
+python3 01_scripts/06_build_scenario.py --help
+
+# 3. Verify ORF coordinates against your reference
+python3 01_scripts/15_verify_orfs_and_tf.py
+
+# 4. Prepare synplot2 input from a codon alignment and its ML tree
+python3 01_scripts/29_prep_synplot2_input.py
+
+# 5. Power constant R, computed from the null model alone
+python3 01_scripts/30_firth_power_table.py
+
+# 6. Simulation study: null thresholds and power curves
+python3 01_scripts/42_sim_study.py run --config your_config.json --out results/
+python3 01_scripts/44_summarize_sim_study.py --in results/
 ```
 
-Scripts are numbered in execution order. `01_validate_dataset.py` applies the dataset
-quality gate, `06_build_scenario.py` builds the inclusion scenarios,
-`15_verify_orfs_and_tf.py` checks ORF and transframe coordinates,
-`29_prep_synplot2_input.py` prepares synplot2 input from the ML trees,
-`41_sim_engine.py` and `42_sim_study.py` run the simulation study, and
-`44_summarize_sim_study.py` produces the summary tables and figure data.
+Step 1 applies pass/fail thresholds set before you see your data. It will fail
+on a shallow dataset, which is the point: the thresholds and the reasoning
+behind each are at the top of the file, and you should read them before
+changing any of them.
 
-`41_sim_engine_dinuc.txt` and `42_sim_study_dinuc.txt` are unified diffs against the
-corresponding scripts. Apply them to reproduce the CpG/UpA dinucleotide-selection null
-reported in `03_results/sim_study/dinuc_null_20261215/`.
+Step 6 is the expensive one. Budget a few hours per partition at 200
+replicates, considerably more at 1,000.
 
-`55_window_scan_unblinded.py` is the pre-registered empirical scan. **It has not been
-run.** It refuses to execute until the analysis plan carries a signed, dated commitment
-and written predictions, and it records every read of the observed column in a ledger so
-that the same file cannot be read twice. It is included to document the pre-registration
-machinery, not because any empirical scan has taken place.
+`FINAL_RUN/run_sim_study.sh` and `FINAL_RUN/run_final_mac.sh` show the exact
+invocations used for the reported analyses. Copy a config from
+`config_dinuc_20261215.json` and edit the paths.
+
+## Configuration
+
+`config_*.json` files hold partition definitions, fitted model parameters, the
+synplot2 binary path and the random seed. Paths are relative to the repository
+root. Keep the seed fixed: an unseeded run cannot be checked by anyone,
+including you.
+
+## What you get
+
+`44_summarize_sim_study.py` writes a summary table of detection rates per
+partition and constraint level, a JSON file of null thresholds per partition
+and window width, and the power figure. Thresholds are partition-specific by
+design; a single genome-wide cutoff is what the method exists to argue against.
 
 ## What is not here
 
-Per-replicate simulation records, intermediate alignments and trees, OpenRDP run outputs
-and the reduced-null replicate set run to about 1 GB and are not tracked. They are
-available from the author on request.
+No dataset. The sequences, metadata and intermediate alignments behind the
+published analyses are not in this repository, and neither are the per-replicate
+simulation records. Bring your own data.
 
-synplot2 is not redistributed here. Its author's terms do not permit redistribution;
-obtain it from https://github.com/AndrewFirth12/synplot2 and build it from source.
-
-<<<<<<< Updated upstream
-Several internal working documents are referred to by the scripts and the step
-instructions but are not part of this repository: the project roadmap, the lab
-notebook, the pre-registration analysis plan, the broadening result note, the
-outreach correspondence, and the `FINAL_RUN/` driver scripts. Where a script
-cites one, it is marked "not included here".
-=======
-## License
->>>>>>> Stashed changes
-
-Two consequences are worth stating plainly. `55_window_scan_unblinded.py` reads
-the analysis plan before it will run, so from a clean clone its gate cannot pass
-and no empirical scan can be produced. And `49_phipack_leave_one_out.py` reads
-alignments from `FINAL_RUN/windows_rdp5/`, so it cannot run here either. Both are
-expected: no empirical constraint scan is reported in this work.
-
-Exploratory analyses that the manuscript does not report — FRESCo scans, RNA structure
-support work and record-provenance tables — are deliberately excluded so that everything
-in this repository corresponds to a claim in the paper.
+No empirical constraint scan. `55_window_scan_unblinded.py` refuses to run
+until an analysis plan carries a signed, dated commitment and written
+predictions, and it records every read of the observed column so the same file
+cannot be read twice. That plan is not included, so the gate cannot pass from a
+clean clone. This is deliberate.
 
 ## License
 
-Code in `01_scripts/` and `run_pipeline.sh` is MIT licensed (`LICENSE`).
-Data, figures and results in `00_raw_data/`, `03_results/`, `04_figures/` and `05_logs/`
-are released under CC BY 4.0 (`LICENSE-data`).
+Code is MIT licensed (`LICENSE`). Documentation and configuration are released
+under CC BY 4.0 (`LICENSE-data`).

@@ -1,0 +1,18 @@
+name: sindbis-final
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - biopython=1.88
+  - numpy
+  - scipy
+  - pandas
+  - mafft=7.526
+  - iqtree=3.1.4
+  - hyphy=2.5.104
+  - phipack
+# Versions above are the ones used on 2026-11-10 (read from each tool's own --version output). phipack is not pinned
+# because Phi prints no version; record `conda list` in your notebook after creating the environment.
+# Create:   conda env create -f FINAL_RUN/environment_final.yml && conda activate sindbis-final
+# Also needed: the native synplot2 build in 99_vendor_synplot2/synplot2_macos_arm64 (already present).

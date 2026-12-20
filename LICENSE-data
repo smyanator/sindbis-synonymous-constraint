@@ -2,15 +2,9 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 Copyright (c) 2026 Smyan Reddy
 
-<<<<<<< Updated upstream
-The data, figures, results and logs in this repository, specifically the contents of
-00_raw_data/, 03_results/, 04_figures/ and 05_logs/, are licensed under the Creative
-Commons Attribution 4.0 International License.
-=======
 The documentation and configuration in this repository, specifically README.md,
 CITATION.cff and the config_*.json files, are licensed under the Creative Commons
 Attribution 4.0 International License.
->>>>>>> Stashed changes
 
 You are free to share and adapt this material for any purpose, including commercially,
 provided you give appropriate credit, link to the license, and indicate if changes were
@@ -19,10 +13,4 @@ made.
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 Summary: https://creativecommons.org/licenses/by/4.0/
 
-<<<<<<< Updated upstream
-Source sequence records retrieved from GenBank are in the public domain and are not
-covered by this license; cite the original accessions.
-
-=======
->>>>>>> Stashed changes
 Software in this repository is licensed separately under the MIT License; see LICENSE.
